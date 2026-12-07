@@ -154,6 +154,20 @@ func TestZipContainer(t *testing.T) {
 		assert.Equal(t, "001.png", name)
 	})
 
+	t.Run("OpenItem replaces names that are not valid UTF-8", func(t *testing.T) {
+		testutil.WriteZip(t, filepath.Join(dataPath, "broken.zip"),
+			testutil.ZipEntry{Name: "\xff\xfe.png", Data: []byte("x")},
+		)
+		broken := &ent.Meta{Name: "broken.zip", ContainerType: meta.ContainerTypeZip}
+		bc, err := CreateContainer(broken)
+		require.NoError(t, err)
+		require.NoError(t, bc.PopulateImageIndices(context.Background()))
+
+		_, name, err := bc.OpenItem(context.Background(), 0)
+		require.NoError(t, err)
+		assert.Equal(t, "0000.png", name)
+	})
+
 	t.Run("Download returns the archive as is", func(t *testing.T) {
 		reader, filename, err := c.Download(context.Background())
 		require.NoError(t, err)
