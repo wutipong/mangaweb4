@@ -1,6 +1,21 @@
-import { env } from '$env/dynamic/private';
-import { $enum } from 'ts-enum-util';
+import {
+	DEFAULT_BROWSE_SORT_FIELD,
+	DEFAULT_BROWSE_SORT_ORDER,
+	DEFAULT_TAG_SORT_FIELD,
+	DEFAULT_TAG_SORT_ORDER,
+	BACKEND_URL,
+	HOMEPAGE,
+	OIDC_ENABLE,
+	OIDC_CLIENT,
+	OIDC_SECRET,
+	OIDC_AUTHORIZE,
+	OIDC_TOKEN,
+	OIDC_ISSUER,
+	OIDC_JWKS,
+	OIDC_LOGOUT
+} from '$app/env/private';
 
+import { $enum } from 'ts-enum-util';
 import { SortField, SortOrder } from './grpc/types';
 
 let variables: {
@@ -27,29 +42,27 @@ let variables: {
 
 export default function getVariables() {
 	if (variables != null) return variables;
+
 	const defaultBrowseSortField = $enum(SortField).getValueOrDefault(
-		env.DEFAULT_BROWSE_SORT_FIELD,
+		DEFAULT_BROWSE_SORT_FIELD,
 		SortField.CREATION_TIME
 	);
-
 	const defaultBrowseSortOrder = $enum(SortOrder).getValueOrDefault(
-		env.DEFAULT_BROWSE_SORT_ORDER,
+		DEFAULT_BROWSE_SORT_ORDER,
 		defaultBrowseSortField == SortField.NAME ? SortOrder.ASCENDING : SortOrder.DESCENDING
 	);
-
 	const defaultTagSortField = $enum(SortField).getValueOrDefault(
-		env.DEFAULT_TAG_SORT_FIELD,
+		DEFAULT_TAG_SORT_FIELD,
 		SortField.LAST_UPDATE
 	);
-
 	const defaultTagSortOrder = $enum(SortOrder).getValueOrDefault(
-		env.DEFAULT_TAG_SORT_ORDER,
+		DEFAULT_TAG_SORT_ORDER,
 		defaultBrowseSortField == SortField.NAME ? SortOrder.ASCENDING : SortOrder.DESCENDING
 	);
 
 	variables = {
-		apiBasePath: env.BACKEND_URL ?? 'localhost:8972',
-		homepage: env.HOMEPAGE ?? 'BROWSE',
+		apiBasePath: BACKEND_URL ?? 'localhost:8972',
+		homepage: HOMEPAGE ?? 'BROWSE',
 
 		defaultBrowseSortField,
 		defaultBrowseSortOrder,
@@ -57,15 +70,15 @@ export default function getVariables() {
 		defaultTagSortField,
 		defaultTagSortOrder,
 
-		oidcEnable: env.OIDC_ENABLE ? env.OIDC_ENABLE == 'true' : false,
+		oidcEnable: OIDC_ENABLE ? OIDC_ENABLE == 'true' : false,
 		oidc: {
-			client: env.OIDC_CLIENT ?? '',
-			secret: env.OIDC_SECRET ?? '',
-			auth: env.OIDC_AUTHORIZE ?? '',
-			token: env.OIDC_TOKEN ?? '',
-			issuer: env.OIDC_ISSUER ?? '',
-			jwks: env.OIDC_JWKS ?? '',
-			logout: env.OIDC_LOGOUT ?? ''
+			client: OIDC_CLIENT ?? '',
+			secret: OIDC_SECRET ?? '',
+			auth: OIDC_AUTHORIZE ?? '',
+			token: OIDC_TOKEN ?? '',
+			issuer: OIDC_ISSUER ?? '',
+			jwks: OIDC_JWKS ?? '',
+			logout: OIDC_LOGOUT ?? ''
 		}
 	};
 

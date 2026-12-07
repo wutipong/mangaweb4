@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
+import variables from '#lib/variables.server.ts';
 import { redirect } from '@sveltejs/kit';
-import { browseURL, tagURL } from '$lib/routes';
+import { browseURL, tagURL } from '#lib/routes.ts';
 
 export const load: PageServerLoad = async ({ url, locals }) => {
 	if (!locals.session) {

@@ -1,9 +1,9 @@
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import type { RequestHandler } from './$types';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { MangaClient } from '$lib/grpc/manga.client';
-import variables from '$lib/variables.server';
-import logger from '$lib/logger';
+import { MangaClient } from '#lib/grpc/manga.client.ts';
+import variables from '#lib/variables.server.ts';
+import logger from '#lib/logger.ts';
 
 export const GET: RequestHandler = async ({ request, locals }) => {
 	const transport = new GrpcTransport({

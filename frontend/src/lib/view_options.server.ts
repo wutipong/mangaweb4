@@ -1,5 +1,5 @@
 import { type Cookies } from '@sveltejs/kit';
-import { ImageQuality } from '$lib/grpc/types';
+import { ImageQuality } from '#lib/grpc/types.ts';
 
 export interface ViewOptions {
 	grayscale: boolean;

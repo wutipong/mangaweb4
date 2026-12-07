@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import NavBar from '$lib/components/NavBar.svelte';
-	import SideBar from '$lib/components/SideBar.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
 	import md5 from 'md5';
 	import Icon from 'mdi-svelte';
 	import { mdiLogout } from '@mdi/js';
-	import { authClient } from '$lib/auth';
+	import { authClient } from '#lib/auth.ts';
 
 	let { data } = $props();
 	let showMenu = $state(false);

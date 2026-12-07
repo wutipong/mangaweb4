@@ -1,11 +1,11 @@
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import type { RequestHandler } from './$types';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { MangaClient } from '$lib/grpc/manga.client';
-import variables from '$lib/variables.server';
-import { MAX_STREAM_OBJECT_SIZE } from '$lib/constants';
+import { MangaClient } from '#lib/grpc/manga.client.ts';
+import variables from '#lib/variables.server.ts';
+import { MAX_STREAM_OBJECT_SIZE } from '#lib/constants.ts';
 import { error } from '@sveltejs/kit';
-import { ImageQuality } from '$lib/grpc/types';
+import { ImageQuality } from '#lib/grpc/types.ts';
 import { $enum } from 'ts-enum-util';
 
 export const GET: RequestHandler = async ({ request, cookies, url, locals }) => {

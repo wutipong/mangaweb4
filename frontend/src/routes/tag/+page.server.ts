@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
+import variables from '#lib/variables.server.ts';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { TagClient } from '$lib/grpc/tag.client';
-import { SortOrder, SortField, Filter } from '$lib/grpc/types';
+import { TagClient } from '#lib/grpc/tag.client.ts';
+import { SortOrder, SortField, Filter } from '#lib/grpc/types.ts';
 import { $enum } from 'ts-enum-util';
 
 export const prerender = false;

@@ -2,18 +2,18 @@
 	import { page } from '$app/state';
 
 	import Cropper, { type CropArea, type OnCropCompleteEvent } from 'svelte-easy-crop';
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import SideBar from '$lib/components/SideBar.svelte';
-	import NavBar from '$lib/components/NavBar.svelte';
-	import Toast from '$lib/components/Toast.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import Toast from '#lib/components/Toast.svelte';
 
 	import Icon from 'mdi-svelte';
 	import { mdiBookOpen } from '@mdi/js';
 	import { goto } from '$app/navigation';
-	import { viewURL } from '$lib/routes';
+	import { viewURL } from '#lib/routes.ts';
 	import { $enum as enumUtil } from 'ts-enum-util';
-	import { ImageQuality } from '$lib/grpc/types.js';
+	import { ImageQuality } from '#lib/grpc/types.js';
 
 	function createImageUrl(id: number, page: number, base: string | URL): URL {
 		const url = new URL('/api/manga/page_image', base);

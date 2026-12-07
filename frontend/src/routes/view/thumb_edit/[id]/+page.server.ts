@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
+import variables from '#lib/variables.server.ts';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { MangaClient } from '$lib/grpc/manga.client';
+import { MangaClient } from '#lib/grpc/manga.client.ts';
 import { error } from '@sveltejs/kit';
 
 export const prerender = false;

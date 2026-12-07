@@ -1,5 +1,5 @@
 import Logger from 'pino';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 
 const logger = Logger({
 	level: dev ? 'debug' : 'info',

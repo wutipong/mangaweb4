@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { SortField, SortOrder, Filter } from '$lib/grpc/types';
-	import { tagURL } from '$lib/routes';
+	import { SortField, SortOrder, Filter } from '#lib/grpc/types.ts';
+	import { tagURL } from '#lib/routes.ts';
 	import Icon from 'mdi-svelte';
 	import { mdiMagnify, mdiCloseCircle } from '@mdi/js';
 

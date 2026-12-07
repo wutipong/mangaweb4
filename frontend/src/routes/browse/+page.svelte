@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { viewURL } from '$lib/routes';
+	import { viewURL } from '#lib/routes.ts';
 	import type { PageData } from './$types';
 
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import LoadingDialog from '$lib/components/LoadingDialog.svelte';
-	import MoveToTop from '$lib/components/MoveToTop.svelte';
-	import NavBar from '$lib/components/NavBar.svelte';
-	import Pagination from '$lib/components/Pagination.svelte';
-	import SideBar from '$lib/components/SideBar.svelte';
-	import Toast from '$lib/components/Toast.svelte';
-	import BottomNav from '$lib/components/BottomNav.svelte';
-	import ItemCardGrid from '$lib/components/ItemCardGrid.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import LoadingDialog from '#lib/components/LoadingDialog.svelte';
+	import MoveToTop from '#lib/components/MoveToTop.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import Pagination from '#lib/components/Pagination.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
+	import Toast from '#lib/components/Toast.svelte';
+	import BottomNav from '#lib/components/BottomNav.svelte';
+	import ItemCardGrid from '#lib/components/ItemCardGrid.svelte';
 
 	import Icon from 'mdi-svelte';
 	import { mdiFilterMenu } from '@mdi/js';
@@ -63,8 +63,17 @@
 		}
 	});
 
-	beforeNavigate(() => (updated = false));
-	afterNavigate(() => (updated = true));
+	beforeNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		return (updated = false);
+	});
+
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		return (updated = true);
+	});
 
 	function createThumbnailUrl(id: number): URL {
 		const u = new URL('/api/manga/thumbnail', page.url);
@@ -105,7 +114,7 @@
 			</div>
 		</div>
 	</Content>
-	<SideBar bind:showMenu user={data.user}></SideBar>
+	<SideBar bind:showMenu user={data.user} />
 </Container>
 
 <dialog class="modal modal-top" bind:this={filterDialog}>

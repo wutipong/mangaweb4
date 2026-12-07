@@ -1,8 +1,8 @@
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import type { RequestHandler } from './$types';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import variables from '$lib/variables.server';
-import { MaintenanceClient } from '$lib/grpc/maintenance.client';
+import variables from '#lib/variables.server.ts';
+import { MaintenanceClient } from '#lib/grpc/maintenance.client.ts';
 
 export const GET: RequestHandler = async () => {
 	const transport = new GrpcTransport({

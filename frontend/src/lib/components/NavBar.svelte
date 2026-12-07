@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from 'mdi-svelte';
-	import logo from '$lib/assets/logo.svg?raw';
+	import logo from '#lib/assets/logo.svg?raw';
 	import { mdiMenu, mdiArrowLeft, mdiReload } from '@mdi/js';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { page } from '$app/state';

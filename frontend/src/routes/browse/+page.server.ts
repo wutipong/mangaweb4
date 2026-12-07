@@ -1,11 +1,11 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
+import variables from '#lib/variables.server.ts';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { MangaClient } from '$lib/grpc/manga.client';
-import { Filter, SortField, SortOrder } from '$lib/grpc/types';
+import { MangaClient } from '#lib/grpc/manga.client.ts';
+import { Filter, SortField, SortOrder } from '#lib/grpc/types.ts';
 import { $enum } from 'ts-enum-util';
-import logger from '$lib/logger';
+import logger from '#lib/logger.ts';
 import { log } from 'console';
 
 function createDefaultRequest(): {

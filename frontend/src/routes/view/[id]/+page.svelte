@@ -1,21 +1,21 @@
 <script lang="ts">
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
 	import Viewer from './Viewer.svelte';
-	import NavBar from '$lib/components/NavBar.svelte';
-	import SideBar from '$lib/components/SideBar.svelte';
-	import Toast from '$lib/components/Toast.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
+	import Toast from '#lib/components/Toast.svelte';
 
 	import Navigation from './Navigation.svelte';
-	import type { ViewOptions } from '$lib/view_options.server';
+	import type { ViewOptions } from '#lib/view_options.server.ts';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { browseTagURL } from '$lib/routes';
+	import { browseTagURL } from '#lib/routes.ts';
 	import { goto, invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import path from 'path-browserify';
 	import { $enum as enumUtil } from 'ts-enum-util';
-	import { ImageQuality } from '$lib/grpc/types';
+	import { ImageQuality } from '#lib/grpc/types.ts';
 
 	import Icon from 'mdi-svelte';
 	import {
@@ -33,7 +33,7 @@
 		mdiQualityLow,
 		mdiSquareRounded
 	} from '@mdi/js';
-	import logger from '$lib/logger';
+	import logger from '#lib/logger.ts';
 
 	let current = $state(0);
 	let viewer: Viewer;
