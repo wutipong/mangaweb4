@@ -17,6 +17,8 @@ services:
 
       MANGAWEB_DB: postgres://postgres:password@db:5432/manga?sslmode=disable
       MANGAWEB_DB_TYPE: postgres
+      # Backend tests create and drop their own schema in this database.
+      MANGAWEB_TEST_DB: postgres://postgres:password@db:5432/manga?sslmode=disable
       MANGAWEB_ADDRESS: ":8972"
       MANGAWEB_DEBUG: "true"
 

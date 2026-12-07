@@ -31,7 +31,7 @@ The backend owns the `public` schema, managed by ent. The frontend uses the same
 
 **note**
 
-SQLite is used for unit tests.
+Unit tests run against PostgreSQL when `MANGAWEB_TEST_DB` is set to a connection string (the dev container and CI set it). Each test creates its own temporary schema in that database and drops it afterwards, so the `public` schema is never touched. When the variable is unset, tests fall back to in-memory SQLite.
 
 ## Development
 
