@@ -50,6 +50,21 @@ The requested scopes are `openid`, `email`, and `profile`.
 
 **MangaWeb 4** uses the [Bun](https://bun.com/) runtime, [SvelteKit 3](https://svelte.dev/docs/kit/introduction), and TypeScript 6.
 
+### Development environment
+
+The recommended development environment is the [Dev Container](../.devcontainer/README.md) at the root of the repository. Install [Docker](https://www.docker.com/) and the VS Code **Dev Containers** extension, open the repository in VS Code, and run **Dev Containers: Reopen in Container**.
+
+The dev container is built from `.devcontainer/devcontainer.json` and `.devcontainer/docker-compose.yml`, and provides:
+
+- **Toolchain**: Bun, Go, `protoc` with the Go gRPC plugins, `psql`, libvips, and Caddy. No manual `protoc` installation is needed to generate the frontend's gRPC code.
+- **PostgreSQL 17** (`db` service), used both by the backend and by Better Auth (`MANGAWEB_DB`).
+- **[Dex](https://dexidp.io/) OIDC provider** (`oidc` service), pre-configured for sign-in. Caddy is started automatically (`postStartCommand`) to proxy `:5556` to the `oidc` service, so the provider is reachable as `oidc.localhost:5556` from inside the container. The test accounts are `admin@example.com` and `user@example.com`, both with the password `password`.
+- **Pre-set environment variables**: `MANGAWEB_DB`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, and the `OIDC_*` variables (matching the Dex configuration) are already set, so the frontend can run with no `.env` file.
+- **VS Code extensions and settings**: Svelte, Tailwind CSS, Prettier (format on save), Protobuf, SQLTools, and REST Client.
+- **Forwarded ports**: `5173` (application), `8972` (backend gRPC server), `5432` (PostgreSQL), and `5556` (OIDC provider).
+
+To use the application, start the backend from the `backend` directory with `go run . -environment dev`, then start the frontend as described in [Running MangaWeb 4](#running-mangaweb-4) and open `http://localhost:5173`.
+
 ### Project configuration
 
 - SvelteKit options (`adapter-node`, `vitePreprocess`, the app version, and the `#lib` alias) are set inline in the `sveltekit()` plugin in `vite.config.ts`. There is no longer a `svelte.config.js`.
@@ -59,7 +74,7 @@ The requested scopes are `openid`, `email`, and `profile`.
 
 ### Running MangaWeb 4
 
-Before you can run **MangaWeb 4**, you have to install its dependency first. Use `bun install` command to install the dependencies.
+Before you can run **MangaWeb 4**, you have to install its dependency first. Use `bun install` command (from the `frontend` directory) to install the dependencies.
 
 After that, use the command `bun run dev -- --open` to start the server in development environment.
 
@@ -67,7 +82,7 @@ For more information, please consult [SvelteKit](https://svelte.dev/docs/kit/int
 
 ### Setup gRPC code generation.
 
-**MangaWeb 4** use gRPC to communicate between the frontend service and backend service. The gRPC toolchain is required, please use the instruction from the [protobuf website](https://protobuf.dev/installation/) to install.
+**MangaWeb 4** use gRPC to communicate between the frontend service and backend service. The gRPC toolchain is required. It is already installed in the dev container; otherwise, please use the instruction from the [protobuf website](https://protobuf.dev/installation/) to install.
 
 Then, setup the schema submodule using the following command.
 
