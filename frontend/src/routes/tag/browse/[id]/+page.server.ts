@@ -13,9 +13,8 @@ import { ITEM_PER_PAGE } from '#lib/constants';
 import { TagClient } from '#lib/grpc/tag.client';
 
 const defaultBrowseSortOrder =
-	(DEFAULT_BROWSE_SORT_ORDER ?? DEFAULT_BROWSE_SORT_FIELD == SortField.NAME)
-		? SortOrder.ASCENDING
-		: SortOrder.DESCENDING;
+	DEFAULT_BROWSE_SORT_ORDER ??
+	(DEFAULT_BROWSE_SORT_FIELD == SortField.NAME ? SortOrder.ASCENDING : SortOrder.DESCENDING);
 
 export const load: PageServerLoad = async ({ request, url, cookies, params, locals }) => {
 	const id = parseInt(params.id ?? '');

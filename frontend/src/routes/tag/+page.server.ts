@@ -24,9 +24,8 @@ async function createDefaultRequest(locals: App.Locals): Promise<{
 		page: 0,
 		item_per_page: 30,
 		order:
-			(DEFAULT_TAG_SORT_ORDER ?? DEFAULT_TAG_SORT_FIELD == SortField.NAME)
-				? SortOrder.ASCENDING
-				: SortOrder.DESCENDING,
+			DEFAULT_TAG_SORT_ORDER ??
+			(DEFAULT_TAG_SORT_FIELD == SortField.NAME ? SortOrder.ASCENDING : SortOrder.DESCENDING),
 		sort: DEFAULT_TAG_SORT_FIELD
 	};
 }

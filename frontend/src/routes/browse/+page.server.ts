@@ -11,11 +11,6 @@ import {
 	DEFAULT_BROWSE_SORT_ORDER
 } from '$app/env/private';
 
-const defaultBrowseSortOrder =
-	(DEFAULT_BROWSE_SORT_ORDER ?? DEFAULT_BROWSE_SORT_FIELD == SortField.NAME)
-		? SortOrder.ASCENDING
-		: SortOrder.DESCENDING;
-
 function createDefaultRequest(): {
 	user: string;
 	filter: Filter;
@@ -29,7 +24,9 @@ function createDefaultRequest(): {
 		user: '',
 		filter: Filter.UNKNOWN,
 		item_per_page: 30,
-		order: defaultBrowseSortOrder,
+		order:
+			DEFAULT_BROWSE_SORT_ORDER ??
+			(DEFAULT_BROWSE_SORT_FIELD == SortField.NAME ? SortOrder.ASCENDING : SortOrder.DESCENDING),
 		page: 0,
 		search: '',
 		sort: DEFAULT_BROWSE_SORT_FIELD
