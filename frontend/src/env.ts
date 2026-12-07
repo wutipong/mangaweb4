@@ -19,8 +19,8 @@ export const variables = defineEnvVars({
 		schema: (input) => $enum(SortOrder).getValueOrDefault(input)
 	},
 	HOMEPAGE: { schema: (input) => (input as 'BROWSE' | 'TAG_LIST') ?? 'BROWSE' },
-	MANGAWEB_AUTH_DB: {
-		schema: (input) => input ?? 'postgres://postgres:password@db:5432/auth?sslmode=disable'
+	MANGAWEB_DB: {
+		schema: (input) => input ?? 'postgres://postgres:password@db:5432/manga?sslmode=disable'
 	},
 	OIDC_CLIENT: { schema: (input) => input ?? 'mangaweb4' },
 	OIDC_DISCOVERY_URL: {

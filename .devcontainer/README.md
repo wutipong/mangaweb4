@@ -27,13 +27,14 @@ The app service is pre-configured through environment variables (see `devcontain
 `docker-compose.yml`), so neither service needs a `.env` file:
 
 ```sh
-# Backend
+# Shared by the backend and the frontend
 MANGAWEB_DB=postgres://postgres:password@db:5432/manga?sslmode=disable
+
+# Backend
 MANGAWEB_ADDRESS=:8972
 MANGAWEB_DEBUG=true
 
 # Frontend
-MANGAWEB_AUTH_DB=postgres://postgres:password@db:5432/auth?sslmode=disable
 OIDC_PROVIDER_ID=dex
 OIDC_CLIENT=mangaweb4
 OIDC_SECRET=mangaweb4-secret
@@ -42,10 +43,10 @@ BETTER_AUTH_SECRET=<development secret>
 BETTER_AUTH_URL=http://localhost:5173
 ```
 
-The `psql` client is configured (`PGHOST`, `PGUSER`, ...), so from inside the container you can connect to the backend's `manga` database with `psql`, and to the frontend's `auth` database with `psql auth`.
+The `psql` client is configured (`PGHOST`, `PGUSER`, ...), so from inside the container you can connect to the `manga` database with `psql`.
 
 The backend creates and migrates its own schema on startup via `ent`
-(`backend/database/database.go`), and the frontend applies Better Auth's migrations in its own `auth` database, so no manual table
+(`backend/database/database.go`), and the frontend applies Better Auth's migrations in the separate `auth` schema, so no manual table
 creation is required. Extensions and any seed data can be added to `.devcontainer/initdb/`.
 
 ## Running the services

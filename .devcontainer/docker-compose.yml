@@ -16,7 +16,6 @@ services:
       PGDATABASE: manga
 
       MANGAWEB_DB: postgres://postgres:password@db:5432/manga?sslmode=disable
-      MANGAWEB_AUTH_DB: postgres://postgres:password@db:5432/auth?sslmode=disable
       MANGAWEB_DB_TYPE: postgres
       MANGAWEB_ADDRESS: ":8972"
       MANGAWEB_DEBUG: "true"
