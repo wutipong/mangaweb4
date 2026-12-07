@@ -33,7 +33,7 @@
 		"@typescript-eslint/eslint-plugin": "^8.57.2",
 		"@typescript-eslint/parser": "^8.67.0",
 		"@vite-pwa/assets-generator": "^2.0.0",
-		"@vite-pwa/sveltekit": "2.0.0",
+		"@vite-pwa/sveltekit": "2.0.2",
 		"eslint": "^10.8.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.23.0",
@@ -93,9 +93,13 @@
 		"ts-enum-util": "^4.1.0",
 		"vite-plugin-pwa": "^1.3.0"
 	},
+	"overrides": {
+		"@vite-pwa/workbox-build": "8.0.15",
+		"@unplugin-pwa/core": "0.0.5"
+	},
 	"patchedDependencies": {
-		"@vite-pwa/sveltekit@2.0.0": "patches/@vite-pwa%2Fsveltekit@2.0.0.patch",
-		"@vite-pwa/workbox-build@8.0.15": "patches/@vite-pwa%2Fworkbox-build@8.0.15.patch",
-		"@unplugin-pwa/core@0.0.3": "patches/@unplugin-pwa%2Fcore@0.0.3.patch"
+		"@vite-pwa/sveltekit@2.0.2": "patches/@vite-pwa%2Fsveltekit@2.0.2.patch",
+		"@unplugin-pwa/core@0.0.5": "patches/@unplugin-pwa%2Fcore@0.0.5.patch",
+		"@vite-pwa/workbox-build@8.0.15": "patches/@vite-pwa%2Fworkbox-build@8.0.15.patch"
 	}
 }
