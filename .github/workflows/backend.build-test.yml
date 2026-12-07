@@ -13,7 +13,22 @@ on:
 jobs:
   build-test:
     runs-on: ubuntu-latest
-   
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: manga
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d manga"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
     - uses: actions/checkout@v7
 
@@ -29,6 +44,13 @@ jobs:
       run: go build -v ./...
       working-directory: ./backend
 
+    - name: Initialize database extensions
+      run: psql "$MANGAWEB_TEST_DB" -v ON_ERROR_STOP=1 -f .devcontainer/initdb/01-init.sql
+      env:
+        MANGAWEB_TEST_DB: postgres://postgres:password@localhost:5432/manga?sslmode=disable
+
     - name: Test
       run: go test -v ./...
       working-directory: ./backend
+      env:
+        MANGAWEB_TEST_DB: postgres://postgres:password@localhost:5432/manga?sslmode=disable
