@@ -1,12 +1,12 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
+import variables from '#lib/variables.server.ts';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { Filter, SortField, SortOrder } from '$lib/grpc/types';
+import { Filter, SortField, SortOrder } from '#lib/grpc/types.ts';
 import { $enum } from 'ts-enum-util';
-import logger from '$lib/logger';
-import { ITEM_PER_PAGE } from '$lib/constants';
-import { TagClient } from '$lib/grpc/tag.client';
+import logger from '#lib/logger.ts';
+import { ITEM_PER_PAGE } from '#lib/constants.ts';
+import { TagClient } from '#lib/grpc/tag.client.ts';
 
 export const load: PageServerLoad = async ({ request, url, cookies, params, locals }) => {
 	const id = parseInt(params.id ?? '');

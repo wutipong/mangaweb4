@@ -1,3 +1,6 @@
+import adapter from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import pkg from './package.json' with { type: 'json' };
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, loadEnv } from 'vite';
 import { SvelteKitPWA } from '@vite-pwa/sveltekit';
@@ -9,13 +12,23 @@ export default defineConfig(({ mode }) => {
 	return {
 		plugins: [
 			tailwindcss(),
-			sveltekit(),
+			sveltekit({
+				// Consult https://kit.svelte.dev/docs/integrations#preprocessors
+				// for more information about preprocessors
+				preprocess: vitePreprocess(),
+
+				// adapter-auto only supports some environments, see https://kit.svelte.dev/docs/adapter-auto for a list.
+				// If your environment is not supported or you settled on a specific environment, switch out the adapter.
+				// See https://kit.svelte.dev/docs/adapters for more information about adapters.
+				adapter: adapter(),
+				version: { name: pkg.version }
+			}),
+
 			SvelteKitPWA({
 				srcDir: './src',
 				mode: 'development',
 				// you don't need to do this if you're using generateSW strategy in your app
 				//strategies: generateSW ? 'generateSW' : 'injectManifest',
-				// you don't need to do this if you're using generateSW strategy in your app
 				//filename: generateSW ? undefined : 'prompt-sw.ts',
 				scope: '/',
 				base: '/',

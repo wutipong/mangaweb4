@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import NavBar from '$lib/components/NavBar.svelte';
-	import SideBar from '$lib/components/SideBar.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
 	import type { ApiKey } from '@better-auth/api-key';
 
 	import Icon from 'mdi-svelte';
 	import { mdiAlert, mdiKeyPlus, mdiKeyRemove, mdiPlayCircle } from '@mdi/js';
-	import { authClient } from '$lib/auth';
+	import { authClient } from '#lib/auth.ts';
 	import { onMount } from 'svelte';
-	import Toast from '$lib/components/Toast.svelte';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
+	import Toast from '#lib/components/Toast.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 
 	let showMenu = $state(false);
 

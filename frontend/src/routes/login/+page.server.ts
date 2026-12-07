@@ -1,9 +1,9 @@
-import { env } from '$env/dynamic/private';
+import { OIDC_PROVIDER_ID } from '$app/env/private';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
 	return {
-		providerId: env.OIDC_PROVIDER_ID ?? '',
+		providerId: OIDC_PROVIDER_ID ?? '',
 		callbackURL: url.origin,
 		errorCallbackURL: '/error'
 	};

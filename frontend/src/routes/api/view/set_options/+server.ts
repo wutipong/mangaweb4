@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
-import { setViewOptions } from '$lib/view_options.server';
-import { ImageQuality } from '$lib/grpc/types';
+import { setViewOptions } from '#lib/view_options.server.ts';
+import { ImageQuality } from '#lib/grpc/types.ts';
 import { $enum } from 'ts-enum-util';
 
 export const GET: RequestHandler = async ({ cookies, url }) => {

@@ -1,10 +1,10 @@
 import type { PageServerLoad } from './$types';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
-import variables from '$lib/variables.server';
+import variables from '#lib/variables.server.ts';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import logger from '$lib/logger';
-import { UserClient } from '$lib/grpc/user.client';
-import { SystemClient } from '$lib/grpc/system.client';
+import logger from '#lib/logger.ts';
+import { UserClient } from '#lib/grpc/user.client.ts';
+import { SystemClient } from '#lib/grpc/system.client.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const transport = new GrpcTransport({

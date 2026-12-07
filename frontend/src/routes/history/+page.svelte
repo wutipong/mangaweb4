@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import MoveToTop from '$lib/components/MoveToTop.svelte';
-	import Pagination from '$lib/components/Pagination.svelte';
-	import { viewURL } from '$lib/routes';
+	import MoveToTop from '#lib/components/MoveToTop.svelte';
+	import Pagination from '#lib/components/Pagination.svelte';
+	import { viewURL } from '#lib/routes.ts';
 
 	import type { PageData } from './$types';
-	import LoadingDialog from '$lib/components/LoadingDialog.svelte';
-	import { Timestamp } from '$lib/grpc/google/protobuf/timestamp';
-	import NavBar from '$lib/components/NavBar.svelte';
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import SideBar from '$lib/components/SideBar.svelte';
-	import BottomNav from '$lib/components/BottomNav.svelte';
-	import ItemCardGrid from '$lib/components/ItemCardGrid.svelte';
+	import LoadingDialog from '#lib/components/LoadingDialog.svelte';
+	import { Timestamp } from '#lib/grpc/google/protobuf/timestamp.ts';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
+	import BottomNav from '#lib/components/BottomNav.svelte';
+	import ItemCardGrid from '#lib/components/ItemCardGrid.svelte';
 
 	interface Props {
 		data: PageData;
@@ -50,8 +50,17 @@
 		}
 	});
 
-	beforeNavigate(() => (updated = false));
-	afterNavigate(() => (updated = true));
+	beforeNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		return (updated = false);
+	});
+
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		return (updated = true);
+	});
 
 	function createThumbnailUrl(id: number): URL {
 		let u = new URL('/api/manga/thumbnail', page.url.origin);

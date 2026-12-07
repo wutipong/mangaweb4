@@ -3,10 +3,10 @@
 	import Icon from 'mdi-svelte';
 	import { mdiGithub } from '@mdi/js';
 
-	import NavBar from '$lib/components/NavBar.svelte';
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import SideBar from '$lib/components/SideBar.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
 
 	interface Props {
 		data: PageData;
