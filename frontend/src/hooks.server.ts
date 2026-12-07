@@ -2,11 +2,11 @@ import { error, redirect } from '@sveltejs/kit';
 import { sequence, type Handle, type ServerInit } from '@sveltejs/kit/hooks';
 import { auth } from '#lib/auth.server';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { dev, building } from '$app/env';
+import { building } from '$app/env';
 import { getMigrations } from 'better-auth/db/migration';
 
 export const init: ServerInit = async () => {
-	if (!dev && !building) {
+	if (!building) {
 		try {
 			const { runMigrations: execute } = await getMigrations(auth.options);
 			await execute();

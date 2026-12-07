@@ -72,11 +72,20 @@
         },
         "sqltools.connections": [
           {
-            "name": "MangaWeb DB",
+            "name": "MangaWeb DB (backend)",
             "driver": "PostgreSQL",
             "server": "db",
             "port": 5432,
-            "database": "postgres",
+            "database": "manga",
+            "username": "postgres",
+            "password": "password"
+          },
+          {
+            "name": "MangaWeb Auth DB (frontend)",
+            "driver": "PostgreSQL",
+            "server": "db",
+            "port": 5432,
+            "database": "auth",
             "username": "postgres",
             "password": "password"
           }

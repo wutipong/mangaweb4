@@ -5,7 +5,7 @@ import { Pool } from 'pg';
 import {
 	BETTER_AUTH_SECRET,
 	BETTER_AUTH_URL,
-	MANGAWEB_DB,
+	MANGAWEB_AUTH_DB,
 	OIDC_PROVIDER_ID,
 	OIDC_CLIENT,
 	OIDC_SECRET,
@@ -27,7 +27,7 @@ export const auth = betterAuth({
 	database: {
 		dialect: new PostgresDialect({
 			pool: new Pool({
-				connectionString: MANGAWEB_DB || 'postgresql://localhost:5432/placeholder'
+				connectionString: MANGAWEB_AUTH_DB || 'postgresql://localhost:5432/placeholder'
 			})
 		}),
 		type: 'postgres',
