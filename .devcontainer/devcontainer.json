@@ -3,7 +3,9 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/",
-  "runServices": ["oidc"],
+  "runServices": [
+    "oidc"
+  ],
   "containerEnv": {
     "IS_DEV_CONTAINER": "true"
   },
@@ -14,8 +16,8 @@
       "configureZshAsDefaultShell": true
     },
     "ghcr.io/devcontainers/features/go:": {
-      "golangciLintVersion": "2.11.4",
-      "version": "latest"
+      "golangciLintVersion": "2.15.0",
+      "version": "1.27"
     },
     "ghcr.io/azutake/devcontainer-features/go-packages-install:0": {
       "PACKAGES": "google.golang.org/protobuf/cmd/protoc-gen-go@latest,google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest,entgo.io/ent/cmd/ent@latest,github.com/cshum/vipsgen/cmd/vipsgen@latest"
@@ -23,7 +25,6 @@
     "ghcr.io/devcontainers-extra/features/protoc:1": {
       "version": "latest"
     },
-
     "ghcr.io/devcontainers-extra/features/apt-packages:1": {
       "packages": "postgresql-client, python3, libvips-dev, libvips-tools, libwebp-dev, caddy"
     },
@@ -31,7 +32,6 @@
       "version": "latest"
     }
   },
-
   "customizations": {
     "vscode": {
       "extensions": [
@@ -84,8 +84,12 @@
       }
     }
   },
-
-  "forwardPorts": [5173, 8972, "db:5432", "oidc:5556"],
+  "forwardPorts": [
+    5173,
+    8972,
+    "db:5432",
+    "oidc:5556"
+  ],
   "portsAttributes": {
     "5173": {
       "label": "Application",
@@ -104,8 +108,6 @@
       "onAutoForward": "notify"
     }
   },
-
   "remoteUser": "vscode",
-
   "postStartCommand": "caddy start --config .devcontainer/Caddyfile"
 }

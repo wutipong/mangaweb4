@@ -470,7 +470,10 @@ func (s *MangaServer) PageImageStream(req *grpc.MangaPageImageRequest,
 		if dimension > targetDimension {
 			options := vips.DefaultThumbnailImageOptions()
 			options.Height = targetDimension
-			img.ThumbnailImage(targetDimension, options)
+			err = img.ThumbnailImage(targetDimension, options)
+			if err != nil {
+				return fmt.Errorf("unable to resize image: %w", err)
+			}
 		}
 
 		log.Debug().Interface("Bounds", img.Height()).Msg("image")

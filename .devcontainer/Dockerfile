@@ -2,7 +2,7 @@
 FROM mcr.microsoft.com/devcontainers/base:dev-ubuntu26.04
 
 RUN mkdir -p /go/pkg/mod && chown -R vscode:vscode /go/pkg/mod
-RUN mkdir -p /home/vscode/.cache/go-build && chown -R vscode:vscode /home/vscode/.cache/go-build
+RUN mkdir -p /home/vscode/.cache/go-build && chown -R vscode:vscode /home/vscode/.cache
 
 USER vscode
 
