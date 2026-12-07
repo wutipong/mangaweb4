@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"time"
 
@@ -19,8 +20,6 @@ import (
 	tag_util "github.com/mangaweb4/mangaweb4-backend/tag"
 	"github.com/mangaweb4/mangaweb4-backend/vips"
 	"github.com/rs/zerolog/log"
-
-	"golang.org/x/exp/slices"
 )
 
 const (
@@ -41,7 +40,6 @@ func NewItem(ctx context.Context, client *ent.Client, name string, ct meta.Conta
 	i = &ent.Meta{
 		Name:          name,
 		CreateTime:    createTime,
-		Favorite:      false,
 		ContainerType: ct,
 	}
 
@@ -106,14 +104,22 @@ func CreateThumbnail(m *ent.Meta) (thumbnail *vips.Image, err error) {
 	}
 
 	if m.ThumbnailWidth > 0 && m.ThumbnailHeight > 0 {
-		img.ExtractArea(m.ThumbnailX, m.ThumbnailY, m.ThumbnailWidth, m.ThumbnailHeight)
+		err = img.ExtractArea(m.ThumbnailX, m.ThumbnailY, m.ThumbnailWidth, m.ThumbnailHeight)
+		if err != nil {
+			err = fmt.Errorf("unable to extract area: %w", err)
+			return
+		}
 	}
 
 	if img.Height() > THUMBNAIL_HEIGHT {
 		thumbnailOptions := vips.DefaultThumbnailImageOptions()
 		thumbnailOptions.Height = THUMBNAIL_HEIGHT
 
-		img.ThumbnailImage(1000000, thumbnailOptions)
+		err = img.ThumbnailImage(1000000, thumbnailOptions)
+		if err != nil {
+			err = fmt.Errorf("unable to create thumbnail: %w", err)
+			return
+		}
 	}
 
 	thumbnail = img
