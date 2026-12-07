@@ -47,21 +47,36 @@ func newSQLite(t testing.TB) (*sql.DB, *ent.Client, error) {
 }
 
 func newPostgres(t testing.TB, dsn string) (*sql.DB, *ent.Client, error) {
-	cfg, err := pgx.ParseConfig(dsn)
+	cfg, err := createPostgresSchema(t, dsn)
 	if err != nil {
 		return nil, nil, err
 	}
 
+	db := stdlib.OpenDB(*cfg)
+
+	client := enttest.NewClient(t, enttest.WithOptions(ent.Driver(dialect_sql.OpenDB(dialect.Postgres, db))))
+
+	return db, client, nil
+}
+
+// createPostgresSchema creates an empty schema that is dropped when the test ends.
+// The returned configuration resolves unqualified names in that schema.
+func createPostgresSchema(t testing.TB, dsn string) (*pgx.ConnConfig, error) {
+	cfg, err := pgx.ParseConfig(dsn)
+	if err != nil {
+		return nil, err
+	}
+
 	suffix := make([]byte, 8)
 	if _, err = rand.Read(suffix); err != nil {
-		return nil, nil, err
+		return nil, err
 	}
 	schema := "test_" + hex.EncodeToString(suffix)
 
 	admin := stdlib.OpenDB(*cfg)
 	if _, err = admin.Exec(`CREATE SCHEMA "` + schema + `"`); err != nil {
 		_ = admin.Close()
-		return nil, nil, err
+		return nil, err
 	}
 
 	t.Cleanup(func() {
@@ -73,9 +88,6 @@ func newPostgres(t testing.TB, dsn string) (*sql.DB, *ent.Client, error) {
 
 	// The test schema comes first so tables are created there; public is kept for extension functions (pg_trgm, uuid-ossp).
 	cfg.RuntimeParams["search_path"] = schema + ",public"
-	db := stdlib.OpenDB(*cfg)
 
-	client := enttest.NewClient(t, enttest.WithOptions(ent.Driver(dialect_sql.OpenDB(dialect.Postgres, db))))
-
-	return db, client, nil
+	return cfg, nil
 }
