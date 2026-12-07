@@ -66,29 +66,24 @@
 	}
 </script>
 
-<fieldset class="fieldset w-full">
-	<legend class="fieldset-legend">Search</legend>
-	<div class="join flex gap-0">
-		<input class="input join-item flex-1" placeholder="title, author" bind:value={search} />
-		<button
-			class="btn join-item flex-none"
-			onclick={() => {
-				search = '';
-				goto(tagURL(page.url.origin));
-			}}
-		>
-			<Icon path={mdiCloseCircle} />
-		</button>
-		<button
-			class="btn join-item flex-none"
-			onclick={() => goto(tagURL(page.url.origin, { search: search }))}
-		>
-			<Icon path={mdiMagnify} />
-		</button>
-	</div>
-</fieldset>
-<fieldset class="fieldset w-full">
-	<legend class="fieldset-legend">Sort By</legend>
+<label class="input gap-0">
+	<span class="label">Search</span>
+	<input placeholder="title, author" bind:value={search} />
+	<button
+		onclick={() => {
+			search = '';
+			goto(tagURL(page.url.origin));
+		}}
+	>
+		<Icon path={mdiCloseCircle} />
+	</button>
+	<button onclick={() => goto(tagURL(page.url.origin, { search: search }))}>
+		<Icon path={mdiMagnify} />
+	</button>
+</label>
+
+<label class="select">
+	<span class="label">Sort By</span>
 	<select
 		class="select"
 		onchange={(e: Event) => {
@@ -116,9 +111,9 @@
 			Last Update
 		</option>
 	</select>
-</fieldset>
-<fieldset class="fieldset w-full">
-	<legend class="fieldset-legend">Order</legend>
+</label>
+<label class="select">
+	<span class="label">Order</span>
 
 	<select
 		class="select"
@@ -134,9 +129,9 @@
 			Descending
 		</option>
 	</select>
-</fieldset>
-<fieldset class="fieldset w-full">
-	<legend class="fieldset-legend">Filter</legend>
+</label>
+<label class="select">
+	<span class="label">Filter</span>
 
 	<select
 		class="select"
@@ -152,4 +147,4 @@
 			Favorite Tags
 		</option>
 	</select>
-</fieldset>
+</label>
