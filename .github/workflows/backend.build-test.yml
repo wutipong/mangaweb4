@@ -23,7 +23,7 @@ jobs:
           go-version: "^1.27"
 
       - name: install vips
-        run: sudo apt -y install libvips-dev
+        run: sudo apt update && sudo apt -y install libvips-dev
 
       - name: Build
         run: go build -v ./...
