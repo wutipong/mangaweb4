@@ -1,4 +1,5 @@
 import { betterAuth } from 'better-auth';
+import { PostgresDialect } from 'kysely';
 import { Pool } from 'pg';
 
 import {
@@ -23,10 +24,16 @@ export const auth = betterAuth({
 	// Use process.env as a fallback because $env/dynamic/private is sometimes blank during early module evaluation
 	secret: BETTER_AUTH_SECRET || 'placeholder_secret_for_build_step_only',
 	baseURL: BETTER_AUTH_URL || 'http://localhost:5173',
-	database: new Pool({
-		connectionString: MANGAWEB_DB || 'postgresql://localhost:5432/placeholder',
-		options: '-c search_path=auth'
-	}),
+	database: {
+		dialect: new PostgresDialect({
+			pool: new Pool({
+				connectionString: MANGAWEB_DB || 'postgresql://localhost:5432/placeholder'
+			})
+		}),
+		type: 'postgres',
+		schemaName: 'auth',
+		transaction: true
+	},
 	plugins: [
 		admin(),
 		sveltekitCookies(getRequestEvent),
