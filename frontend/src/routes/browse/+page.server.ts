@@ -1,5 +1,4 @@
 import type { PageServerLoad } from './$types';
-import variables from '#lib/variables.server';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
 import { MangaClient } from '#lib/grpc/manga.client';
@@ -26,8 +25,6 @@ function createDefaultRequest(): {
 	search: string;
 	sort: SortField;
 } {
-	const v = variables();
-
 	return {
 		user: '',
 		filter: Filter.UNKNOWN,
