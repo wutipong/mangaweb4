@@ -23,3 +23,24 @@ index bcd23ebd993b6a5e72def403896cb865710a6800..926e02d899b3038e8430d40f5becdf7b
  		throw error;
  	}
  }
+diff --git a/dist/prepare-rolldown-output-options-P8GUrP3J.mjs b/dist/prepare-rolldown-output-options-P8GUrP3J.mjs
+index ccb6d1724252f30af5c3e08ffb216f7da3c965a7..1626defcd3fa64bf18e49c922135bdaeb76b8a2e 100644
+--- a/dist/prepare-rolldown-output-options-P8GUrP3J.mjs
++++ b/dist/prepare-rolldown-output-options-P8GUrP3J.mjs
+@@ -77,14 +77,12 @@ function prepareCodeSplittingGroups(options, rolldownOptions, classicBuild, work
+ 					customChunksInfo.mappedChunkFiles.set(customChunkName, customChunkName);
+ 					return customChunkName;
+ 				}
+-			},
+-			debugName: "vite-pwa-workbox-custom-chunks"
++			}
+ 		}] };
+ 	} else rolldownOptions.codeSplitting = { groups: [{
+ 		name: (moduleId) => {
+ 			return WORKBOX_SWKIT_RE.test(moduleId) ? workboxName : void 0;
+-		},
+-		debugName: "vite-pwa-workbox-chunk"
++		}
+ 	}] };
+ 	return customChunksInfo;
+ }
