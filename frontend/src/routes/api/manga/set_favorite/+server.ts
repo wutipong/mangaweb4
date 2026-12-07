@@ -2,12 +2,12 @@ import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import type { RequestHandler } from './$types';
 import { ChannelCredentials } from '@grpc/grpc-js';
 import { MangaClient } from '#lib/grpc/manga.client';
-import variables from '#lib/variables.server';
 import { error } from '@sveltejs/kit';
+import { BACKEND_URL } from '$app/env/private';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const transport = new GrpcTransport({
-		host: variables().apiBasePath,
+		host: BACKEND_URL,
 		channelCredentials: ChannelCredentials.createInsecure()
 	});
 

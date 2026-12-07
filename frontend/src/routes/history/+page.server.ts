@@ -1,13 +1,13 @@
-import variables from '#lib/variables.server';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import type { PageServerLoad } from './$types';
 import { ChannelCredentials } from '@grpc/grpc-js';
 import { HistoryClient } from '#lib/grpc/history.client';
 import { ITEM_PER_PAGE } from '#lib/constants';
+import { BACKEND_URL } from '$app/env/private';
 
 export const load: PageServerLoad = async ({ url, locals }) => {
 	const transport = new GrpcTransport({
-		host: variables().apiBasePath,
+		host: BACKEND_URL,
 		channelCredentials: ChannelCredentials.createInsecure()
 	});
 
