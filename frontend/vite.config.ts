@@ -43,8 +43,6 @@ export default defineConfig(({ mode }) => {
 						background_color: '#000000'
 					},
 					generateSW: {
-						// the plugin always appends a prerendered/** pattern, which matches nothing in this app
-						globStrict: false,
 						globPatterns: ['client/**/*.{js,css,ico,png,svg,webp,woff,woff2}'],
 						globIgnores: [
 							'client/favicon.svg',
