@@ -34,10 +34,12 @@ func (s *HistoryServer) List(
 		return
 	}
 
-	histories, err := client.User.QueryHistories(u).
-		Order(history.ByCreateTime(sql.OrderDesc())).
-		Limit(int(req.ItemPerPage)).
-		Offset(int(req.ItemPerPage * req.Page)).All(ctx)
+	query := client.User.QueryHistories(u).Order(history.ByCreateTime(sql.OrderDesc()))
+	if req.ItemPerPage > 0 {
+		query = query.Limit(int(req.ItemPerPage)).Offset(int(req.ItemPerPage * req.Page))
+	}
+
+	histories, err := query.All(ctx)
 
 	if err != nil {
 
@@ -75,17 +77,14 @@ func (s *HistoryServer) List(
 		}
 	}
 
-	count, err := client.History.Query().Count(ctx)
+	count, err := u.QueryHistories().Count(ctx)
 
 	if err != nil {
 
 		return
 	}
 
-	pageCount := int32(count) / req.ItemPerPage
-	if int32(count)%req.ItemPerPage > 0 {
-		pageCount++
-	}
+	pageCount := totalPages(count, req.ItemPerPage)
 
 	if req.Page > pageCount || req.Page < 0 {
 		req.Page = 0

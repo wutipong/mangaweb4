@@ -5,13 +5,11 @@ import (
 	"database/sql"
 	"testing"
 
-	dialect_sql "entgo.io/ent/dialect/sql"
 	"github.com/mangaweb4/mangaweb4-backend/ent"
-	"github.com/mangaweb4/mangaweb4-backend/ent/enttest"
 	"github.com/mangaweb4/mangaweb4-backend/grpc"
+	"github.com/mangaweb4/mangaweb4-backend/internal/testdb"
 	"github.com/mangaweb4/mangaweb4-backend/user"
 	"github.com/stretchr/testify/suite"
-	_ "modernc.org/sqlite"
 )
 
 type QueryTestSuite struct {
@@ -23,14 +21,7 @@ func TestProviderTestSuite(t *testing.T) {
 }
 
 func createTestDBClient(s *QueryTestSuite) (db *sql.DB, client *ent.Client, err error) {
-	db, err = sql.Open("sqlite", "file:ent?mode=memory&_fk=1&_pragma=foreign_keys(1)")
-	if err != nil {
-		return
-	}
-
-	client = enttest.NewClient(s.T(), enttest.WithOptions(ent.Driver(dialect_sql.OpenDB("sqlite3", db))))
-
-	return
+	return testdb.New(s.T())
 }
 
 func (s *QueryTestSuite) TestReadPage() {
