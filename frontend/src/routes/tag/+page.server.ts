@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
-import variables from '#lib/variables.server.ts';
+import { BACKEND_URL, DEFAULT_TAG_SORT_FIELD, DEFAULT_TAG_SORT_ORDER } from '$app/env/private';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { TagClient } from '#lib/grpc/tag.client.ts';
-import { SortOrder, SortField, Filter } from '#lib/grpc/types.ts';
+import { TagClient } from '#lib/grpc/tag.client';
+import { SortOrder, SortField, Filter } from '#lib/grpc/types';
 import { $enum } from 'ts-enum-util';
 
 export const prerender = false;
@@ -23,8 +23,11 @@ async function createDefaultRequest(locals: App.Locals): Promise<{
 		filter: Filter.UNKNOWN,
 		page: 0,
 		item_per_page: 30,
-		order: variables().defaultTagSortOrder,
-		sort: variables().defaultTagSortField
+		order:
+			(DEFAULT_TAG_SORT_ORDER ?? DEFAULT_TAG_SORT_FIELD == SortField.NAME)
+				? SortOrder.ASCENDING
+				: SortOrder.DESCENDING,
+		sort: DEFAULT_TAG_SORT_FIELD
 	};
 }
 
@@ -59,7 +62,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 	}
 
 	const transport = new GrpcTransport({
-		host: variables().apiBasePath,
+		host: BACKEND_URL,
 		channelCredentials: ChannelCredentials.createInsecure()
 	});
 

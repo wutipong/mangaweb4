@@ -3,11 +3,11 @@
 	import { page } from '$app/state';
 	import MoveToTop from '#lib/components/MoveToTop.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
-	import { viewURL } from '#lib/routes.ts';
+	import { viewURL } from '#lib/routes';
 
 	import type { PageData } from './$types';
 	import LoadingDialog from '#lib/components/LoadingDialog.svelte';
-	import { Timestamp } from '#lib/grpc/google/protobuf/timestamp.ts';
+	import { Timestamp } from '#lib/grpc/google/protobuf/timestamp';
 	import NavBar from '#lib/components/NavBar.svelte';
 	import Container from '#lib/components/Container.svelte';
 	import Content from '#lib/components/Content.svelte';

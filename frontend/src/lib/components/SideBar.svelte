@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { browseURL, tagURL, historyURL, userURL, aboutURL, adminURL } from '#lib/routes.ts';
+	import { browseURL, tagURL, historyURL, userURL, aboutURL, adminURL } from '#lib/routes';
 
 	import Icon from 'mdi-svelte';
 	import {

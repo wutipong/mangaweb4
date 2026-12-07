@@ -7,7 +7,7 @@
 	import md5 from 'md5';
 	import Icon from 'mdi-svelte';
 	import { mdiLogout } from '@mdi/js';
-	import { authClient } from '#lib/auth.ts';
+	import { authClient } from '#lib/auth';
 
 	let { data } = $props();
 	let showMenu = $state(false);

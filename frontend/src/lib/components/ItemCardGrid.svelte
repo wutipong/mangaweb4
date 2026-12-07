@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ITEM_PER_PAGE } from '#lib/constants.ts';
+	import { ITEM_PER_PAGE } from '#lib/constants';
 	import ItemCard from './ItemCard.svelte';
 	import PlaceholderCard from './PlaceholderCard.svelte';
 

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Icon from 'mdi-svelte';
 	import { mdiMagnify, mdiCloseCircle } from '@mdi/js';
-	import { Filter, SortField, SortOrder } from '#lib/grpc/types.ts';
-	import { browseTagURL } from '#lib/routes.ts';
+	import { Filter, SortField, SortOrder } from '#lib/grpc/types';
+	import { browseTagURL } from '#lib/routes';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 

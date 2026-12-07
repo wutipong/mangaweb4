@@ -1,9 +1,9 @@
 import type { PageServerLoad } from './$types';
-import variables from '#lib/variables.server.ts';
+import variables from '#lib/variables.server';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { MangaClient } from '#lib/grpc/manga.client.ts';
-import { getViewOptions } from '#lib/view_options.server.ts';
+import { MangaClient } from '#lib/grpc/manga.client';
+import { getViewOptions } from '#lib/view_options.server';
 
 export const prerender = false;
 export const ssr = false;

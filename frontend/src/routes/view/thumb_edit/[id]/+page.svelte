@@ -11,7 +11,7 @@
 	import Icon from 'mdi-svelte';
 	import { mdiBookOpen } from '@mdi/js';
 	import { goto } from '$app/navigation';
-	import { viewURL } from '#lib/routes.ts';
+	import { viewURL } from '#lib/routes';
 	import { $enum as enumUtil } from 'ts-enum-util';
 	import { ImageQuality } from '#lib/grpc/types.js';
 

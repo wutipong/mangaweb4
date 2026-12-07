@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import { browseTagURL } from '#lib/routes.ts';
+	import { browseTagURL } from '#lib/routes';
 
 	import LoadingDialog from '#lib/components/LoadingDialog.svelte';
 	import Container from '#lib/components/Container.svelte';
