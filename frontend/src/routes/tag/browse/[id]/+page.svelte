@@ -16,7 +16,7 @@
 	import ItemCardGrid from '#lib/components/ItemCardGrid.svelte';
 
 	import Icon from 'mdi-svelte';
-	import { mdiTagHeart, mdiTagHeartOutline, mdiFilterMenu } from '@mdi/js';
+	import { mdiTagHeart, mdiTagHeartOutline, mdiFilterMenu, mdiTag, mdiMagnify } from '@mdi/js';
 	import { ITEM_PER_PAGE } from '#lib/constants';
 	import FilterPanel from './FilterPanel.svelte';
 
@@ -112,14 +112,21 @@
 				<div class="whitespace-nowrap">Browse Tag</div>
 			</div>
 		</NavBar>
-		<div class="container mx-auto max-w-5xl">
+		<div class="mx-auto max-w-5xl">
 			<div class="bg-base-200 sticky top-16 z-1 mb-4 w-full p-4 shadow-sm">
-				<div class="mb-2 flex">
-					<div class="flex-1 text-xl">
+				<div class="mb-2 flex flex-row items-center">
+					<div class="flex flex-row gap-1">
+						<Icon path={mdiTag} />
 						{data.response.name}
 					</div>
+					{#if data.request.search}
+						<div class="ms-2 flex flex-row gap-1">
+							<Icon path={mdiMagnify} />
+							{data.request.search}
+						</div>
+					{/if}
 					<button
-						class="btn btn-ghost flex-none"
+						class="btn btn-ghost ms-auto"
 						class:bg-purple-200={favoriteTag}
 						class:text-purple-800={favoriteTag}
 						onclick={() => onTagFavorite()}
