@@ -8,7 +8,7 @@
 
 	import Icon from 'mdi-svelte';
 	import { mdiAlert, mdiKeyPlus, mdiKeyRemove, mdiPlayCircle } from '@mdi/js';
-	import { authClient } from '#lib/auth.ts';
+	import { authClient } from '#lib/auth';
 	import { onMount } from 'svelte';
 	import Toast from '#lib/components/Toast.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';

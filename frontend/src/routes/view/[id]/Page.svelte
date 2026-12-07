@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from 'mdi-svelte';
 	import { mdiAlertCircle } from '@mdi/js';
-	import logger from '#lib/logger.ts';
+	import logger from '#lib/logger';
 
 	let { alt, src, grayscale = true, onLoaded = () => {} } = $props();
 

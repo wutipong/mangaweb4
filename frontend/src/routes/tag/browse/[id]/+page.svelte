@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { viewURL } from '#lib/routes.ts';
+	import { viewURL } from '#lib/routes';
 	import type { PageData } from '../[id]/$types';
 
 	import Container from '#lib/components/Container.svelte';
@@ -17,7 +17,7 @@
 
 	import Icon from 'mdi-svelte';
 	import { mdiTagHeart, mdiTagHeartOutline, mdiFilterMenu } from '@mdi/js';
-	import { ITEM_PER_PAGE } from '#lib/constants.ts';
+	import { ITEM_PER_PAGE } from '#lib/constants';
 	import FilterPanel from './FilterPanel.svelte';
 
 	let toast: Toast;

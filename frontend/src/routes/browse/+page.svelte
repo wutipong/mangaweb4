@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { viewURL } from '#lib/routes.ts';
+	import { viewURL } from '#lib/routes';
 	import type { PageData } from './$types';
 
 	import Container from '#lib/components/Container.svelte';

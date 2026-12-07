@@ -2,7 +2,7 @@
 	import Container from '#lib/components/Container.svelte';
 	import Content from '#lib/components/Content.svelte';
 	import NavBar from '#lib/components/NavBar.svelte';
-	import { authClient } from '#lib/auth.ts';
+	import { authClient } from '#lib/auth';
 	import { redirect } from '@sveltejs/kit';
 
 	async function logOut() {

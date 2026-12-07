@@ -7,15 +7,15 @@
 	import Toast from '#lib/components/Toast.svelte';
 
 	import Navigation from './Navigation.svelte';
-	import type { ViewOptions } from '#lib/view_options.server.ts';
+	import type { ViewOptions } from '#lib/view_options.server';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { browseTagURL } from '#lib/routes.ts';
+	import { browseTagURL } from '#lib/routes';
 	import { goto, refreshAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import path from 'path-browserify';
 	import { $enum as enumUtil } from 'ts-enum-util';
-	import { ImageQuality } from '#lib/grpc/types.ts';
+	import { ImageQuality } from '#lib/grpc/types';
 
 	import Icon from 'mdi-svelte';
 	import {
@@ -33,7 +33,7 @@
 		mdiQualityLow,
 		mdiSquareRounded
 	} from '@mdi/js';
-	import logger from '#lib/logger.ts';
+	import logger from '#lib/logger';
 
 	let current = $state(0);
 	let viewer: Viewer;
