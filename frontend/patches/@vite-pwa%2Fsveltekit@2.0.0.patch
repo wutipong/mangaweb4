@@ -1,0 +1,22 @@
+diff --git a/dist/context-CLmRoJ3R.mjs b/dist/context-CLmRoJ3R.mjs
+index b4933592e061ee43b99e1e1081a7ea5c79a8ad5f..92b8d213e1dffacd28411998797ccc3ab4a70282 100644
+--- a/dist/context-CLmRoJ3R.mjs
++++ b/dist/context-CLmRoJ3R.mjs
+@@ -1,4 +1,4 @@
+-import { findPackageJSON } from "node:module";
++import { createRequire } from "node:module";
+ import { hash } from "node:crypto";
+ import { promises, readFileSync } from "node:fs";
+ import path from "node:path";
+@@ -11,9 +11,9 @@ import { getMajor } from "verkit";
+ const base = pathToFileURL(`${process.cwd()}/`).href;
+ function findPackageJSONSafe(specifier, basePath) {
+ 	try {
+-		return findPackageJSON(specifier, basePath);
++		return createRequire(basePath).resolve(`${specifier}/package.json`);
+ 	} catch (error) {
+-		if (error?.code === "ERR_MODULE_NOT_FOUND") return;
++		if (error?.code === "MODULE_NOT_FOUND" || error?.code === "ERR_MODULE_NOT_FOUND") return;
+ 		throw error;
+ 	}
+ }
