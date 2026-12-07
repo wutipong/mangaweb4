@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { authClient } from '$lib/auth';
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import NavBar from '$lib/components/NavBar.svelte';
+	import { authClient } from '#lib/auth';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
 	import { mdiLogin } from '@mdi/js';
 	import Icon from 'mdi-svelte';
 

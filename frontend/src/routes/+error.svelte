@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
 
-	import SideBar from '$lib/components/SideBar.svelte';
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import NavBar from '$lib/components/NavBar.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
 
 	import Icon from 'mdi-svelte';
 	import { mdiAlertCircle } from '@mdi/js';

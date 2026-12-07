@@ -1,17 +1,14 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
+import { HOMEPAGE } from '$app/env/private';
 import { redirect } from '@sveltejs/kit';
-import { browseURL, tagURL } from '$lib/routes';
+import { browseURL, tagURL } from '#lib/routes';
 
 export const load: PageServerLoad = async ({ url, locals }) => {
 	if (!locals.session) {
 		redirect(307, '/login');
 	}
 
-	switch (variables().homepage) {
-		default:
-			redirect(307, browseURL(url.origin));
-
+	switch (HOMEPAGE) {
 		case 'TAG_LIST':
 			redirect(307, tagURL(url.origin));
 

@@ -1,12 +1,20 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { MangaClient } from '$lib/grpc/manga.client';
-import { Filter, SortField, SortOrder } from '$lib/grpc/types';
+import { MangaClient } from '#lib/grpc/manga.client';
+import { Filter, SortField, SortOrder } from '#lib/grpc/types';
 import { $enum } from 'ts-enum-util';
-import logger from '$lib/logger';
-import { log } from 'console';
+import logger from '#lib/logger';
+import {
+	BACKEND_URL,
+	DEFAULT_BROWSE_SORT_FIELD,
+	DEFAULT_BROWSE_SORT_ORDER
+} from '$app/env/private';
+
+const defaultBrowseSortOrder =
+	(DEFAULT_BROWSE_SORT_ORDER ?? DEFAULT_BROWSE_SORT_FIELD == SortField.NAME)
+		? SortOrder.ASCENDING
+		: SortOrder.DESCENDING;
 
 function createDefaultRequest(): {
 	user: string;
@@ -17,22 +25,20 @@ function createDefaultRequest(): {
 	search: string;
 	sort: SortField;
 } {
-	const v = variables();
-
 	return {
 		user: '',
 		filter: Filter.UNKNOWN,
 		item_per_page: 30,
-		order: v.defaultBrowseSortOrder,
+		order: defaultBrowseSortOrder,
 		page: 0,
 		search: '',
-		sort: v.defaultBrowseSortField
+		sort: DEFAULT_BROWSE_SORT_FIELD
 	};
 }
 
 export const load: PageServerLoad = async ({ url, locals }) => {
 	const transport = new GrpcTransport({
-		host: variables().apiBasePath,
+		host: BACKEND_URL,
 		channelCredentials: ChannelCredentials.createInsecure()
 	});
 

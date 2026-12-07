@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { MangaClient } from '$lib/grpc/manga.client';
+import { MangaClient } from '#lib/grpc/manga.client';
+import { BACKEND_URL } from '$app/env/private';
 import { error } from '@sveltejs/kit';
 
 export const prerender = false;
@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	const { id } = params;
 
 	const transport = new GrpcTransport({
-		host: variables().apiBasePath,
+		host: BACKEND_URL,
 		channelCredentials: ChannelCredentials.createInsecure()
 	});
 

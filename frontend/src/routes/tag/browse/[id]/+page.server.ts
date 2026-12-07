@@ -1,12 +1,21 @@
 import type { PageServerLoad } from './$types';
-import variables from '$lib/variables.server';
 import { GrpcTransport } from '@protobuf-ts/grpc-transport';
 import { ChannelCredentials } from '@grpc/grpc-js';
-import { Filter, SortField, SortOrder } from '$lib/grpc/types';
+import { Filter, SortField, SortOrder } from '#lib/grpc/types';
+import {
+	BACKEND_URL,
+	DEFAULT_BROWSE_SORT_FIELD,
+	DEFAULT_BROWSE_SORT_ORDER
+} from '$app/env/private';
 import { $enum } from 'ts-enum-util';
-import logger from '$lib/logger';
-import { ITEM_PER_PAGE } from '$lib/constants';
-import { TagClient } from '$lib/grpc/tag.client';
+import logger from '#lib/logger';
+import { ITEM_PER_PAGE } from '#lib/constants';
+import { TagClient } from '#lib/grpc/tag.client';
+
+const defaultBrowseSortOrder =
+	(DEFAULT_BROWSE_SORT_ORDER ?? DEFAULT_BROWSE_SORT_FIELD == SortField.NAME)
+		? SortOrder.ASCENDING
+		: SortOrder.DESCENDING;
 
 export const load: PageServerLoad = async ({ request, url, cookies, params, locals }) => {
 	const id = parseInt(params.id ?? '');
@@ -15,17 +24,17 @@ export const load: PageServerLoad = async ({ request, url, cookies, params, loca
 	const filter = $enum(Filter).getValueOrDefault(searchParams.get('filter'), Filter.UNKNOWN);
 	const sort = $enum(SortField).getValueOrDefault(
 		searchParams.get('sort'),
-		variables().defaultBrowseSortField
+		DEFAULT_BROWSE_SORT_FIELD
 	);
 	const order = $enum(SortOrder).getValueOrDefault(
 		searchParams.get('order'),
-		variables().defaultBrowseSortOrder
+		defaultBrowseSortOrder
 	);
 	const page = parseInt(searchParams.get('page') ?? '0');
 	const search = searchParams.get('search') ?? '';
 
 	const transport = new GrpcTransport({
-		host: variables().apiBasePath,
+		host: BACKEND_URL,
 		channelCredentials: ChannelCredentials.createInsecure()
 	});
 

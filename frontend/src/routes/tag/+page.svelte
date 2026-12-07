@@ -2,19 +2,19 @@
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import { browseTagURL } from '$lib/routes';
+	import { browseTagURL } from '#lib/routes';
 
-	import LoadingDialog from '$lib/components/LoadingDialog.svelte';
-	import Container from '$lib/components/Container.svelte';
-	import Content from '$lib/components/Content.svelte';
-	import NavBar from '$lib/components/NavBar.svelte';
-	import SideBar from '$lib/components/SideBar.svelte';
-	import Pagination from '$lib/components/Pagination.svelte';
-	import MoveToTop from '$lib/components/MoveToTop.svelte';
+	import LoadingDialog from '#lib/components/LoadingDialog.svelte';
+	import Container from '#lib/components/Container.svelte';
+	import Content from '#lib/components/Content.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import SideBar from '#lib/components/SideBar.svelte';
+	import Pagination from '#lib/components/Pagination.svelte';
+	import MoveToTop from '#lib/components/MoveToTop.svelte';
 	import FilterPanel from './FilterPanel.svelte';
 
-	import BottomNav from '$lib/components/BottomNav.svelte';
-	import ItemCardGrid from '$lib/components/ItemCardGrid.svelte';
+	import BottomNav from '#lib/components/BottomNav.svelte';
+	import ItemCardGrid from '#lib/components/ItemCardGrid.svelte';
 	import Icon from 'mdi-svelte';
 	import { mdiFilterMenu } from '@mdi/js';
 
@@ -54,8 +54,17 @@
 		}
 	});
 
-	beforeNavigate(() => (updated = false));
-	afterNavigate(() => (updated = true));
+	beforeNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		return (updated = false);
+	});
+
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
+		return (updated = true);
+	});
 
 	function createThumbnailUrl(id: number) {
 		const output = new URL('/api/tag/thumbnail', page.url.origin);
@@ -96,7 +105,7 @@
 		</div>
 	</Content>
 
-	<SideBar bind:showMenu user={data.user}></SideBar>
+	<SideBar bind:showMenu user={data.user} />
 </Container>
 
 <Pagination currentPage={current_page} totalPage={total_page} />

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Filter, SortField, SortOrder } from '$lib/grpc/types';
+	import { Filter, SortField, SortOrder } from '#lib/grpc/types';
 
 	import Icon from 'mdi-svelte';
 	import { mdiMagnify, mdiCloseCircle } from '@mdi/js';
-	import { browseURL } from '$lib/routes';
+	import { browseURL } from '#lib/routes';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 

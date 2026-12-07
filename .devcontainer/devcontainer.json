@@ -76,7 +76,7 @@
             "driver": "PostgreSQL",
             "server": "db",
             "port": 5432,
-            "database": "postgres",
+            "database": "manga",
             "username": "postgres",
             "password": "password"
           }
