@@ -27,7 +27,7 @@ MANGAWEB_DB=postgres://manga:password@host:5432/database
 
 Make sure the database and the user/password are set up beforehand. The user needs adequate privileges as it is used to set up the database (create tables, indexes, etc.), for example all privileges on the database/schema. The backend creates and migrates its schema on startup using [ent](https://entgo.io/).
 
-The manga database is used exclusively by the backend. The frontend keeps its authentication data in a separate database (`MANGAWEB_AUTH_DB`).
+The backend owns the `public` schema, managed by ent. The frontend uses the same database (through the same `MANGAWEB_DB` value), but keeps its authentication data in a separate `auth` schema and never accesses the backend's tables.
 
 **note**
 

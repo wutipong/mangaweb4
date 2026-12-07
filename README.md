@@ -15,10 +15,10 @@
 ```
 Browser ──HTTP──▶ frontend (SvelteKit, :3000 / :5173 in dev) ──gRPC──▶ backend (Go, :8972) ──▶ PostgreSQL
                          │                                                                          ▲
-                         └──────────────── Better Auth (`MANGAWEB_AUTH_DB`) ─────────────────────────┘
+                         └──────────────── Better Auth (`auth` schema) ─────────────────────────────┘
 ```
 
-- The frontend authenticates users with an OpenID Connect provider through [Better Auth](https://www.better-auth.com/), and stores sessions in its own PostgreSQL database (`MANGAWEB_AUTH_DB`). The manga data belongs exclusively to the backend, which stores it in its own database (`MANGAWEB_DB`) and manages it with [ent](https://entgo.io/).
+- The frontend authenticates users with an OpenID Connect provider through [Better Auth](https://www.better-auth.com/), and stores its data in a separate `auth` schema of the same PostgreSQL database (`MANGAWEB_DB`). The manga data in the `public` schema belongs exclusively to the backend, which manages it with [ent](https://entgo.io/); the frontend never accesses it.
 - The gRPC schema in [`grpc/`](grpc) is the contract between the two services. Generated code is committed separately in each service (`backend/grpc` and `frontend/src/lib/grpc`). If you change a `*.proto` file, regenerate the code on both sides, otherwise the two services might be out-of-sync and fail to communicate.
 
 ## Docker images
@@ -32,7 +32,7 @@ The backend listens on port `8972`, and the frontend on port `3000`.
 
 ## Requirements
 
-- PostgreSQL. The database user needs enough privileges to create tables and indexes. Two databases are used: one for the backend (`MANGAWEB_DB`) and one for the frontend's authentication data (`MANGAWEB_AUTH_DB`). They can be on the same server. The backend creates and migrates its own schema, and the frontend applies Better Auth's migrations on startup.
+- PostgreSQL. The database user needs enough privileges to create tables and indexes. The backend and the frontend share one database (`MANGAWEB_DB`) but use separate schemas: `public` for the backend and `auth` for the frontend. The backend creates and migrates its own schema, and the frontend applies Better Auth's migrations on startup.
 - An OpenID Connect provider (e.g. [Dex](https://dexidp.io/) or [Authentik](https://goauthentik.io/)).
 - A directory containing your manga library, which is readable by the backend.
 

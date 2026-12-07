@@ -15,7 +15,7 @@ DEFAULT_BROWSE_SORT_ORDER= # can be either 'ASCENDING' or 'DESCENDING'
 DEFAULT_TAG_SORT_FIELD=LAST_UPDATE # same values as DEFAULT_BROWSE_SORT_FIELD
 DEFAULT_TAG_SORT_ORDER= # can be either 'ASCENDING' or 'DESCENDING'
 
-MANGAWEB_AUTH_DB=postgres://postgres:password@db:5432/auth?sslmode=disable # authentication data; the manga data is owned by the backend
+MANGAWEB_DB=postgres://postgres:password@db:5432/manga?sslmode=disable # shared with the backend; the frontend only uses the `auth` schema
 
 BETTER_AUTH_SECRET=<Secret used to sign sessions>
 BETTER_AUTH_URL=<Public base URL of the frontend>
@@ -27,7 +27,7 @@ If a sort order is not set, it is chosen from the sort field: `ASCENDING` for `N
 
 ## Authentication
 
-**MangaWeb 4** uses [Better Auth](https://www.better-auth.com/) for authentication. Sessions and user data are stored in the `auth` schema of the PostgreSQL database set by `MANGAWEB_AUTH_DB`. This is separate from the backend's database (`MANGAWEB_DB`), which only the backend accesses. When the server starts (in development as well as production), Better Auth creates the `auth` schema if needed and applies the required migrations automatically, so no manual migration step (such as the Better Auth CLI) is required.
+**MangaWeb 4** uses [Better Auth](https://www.better-auth.com/) for authentication. Sessions and user data are stored in the `auth` schema of the PostgreSQL database set by `MANGAWEB_DB`. The manga data in the database's `public` schema is owned by the backend and is never accessed by the frontend. When the server starts (in development as well as production), Better Auth creates the `auth` schema if needed and applies the required migrations automatically, so no manual migration step (such as the Better Auth CLI) is required.
 
 Every page except `/` and `/login` requires a valid session, and pages under `/admin` require a user with the `admin` role. API keys are also supported for authenticating API requests.
 
@@ -54,7 +54,7 @@ The requested scopes are `openid`, `email`, and `profile`.
 
 ### Development environment
 
-Please use the [dev container](../.devcontainer/README.md) as the development environment (see the [top-level README](../README.md#development) for the steps). It provides Bun, `protoc`, PostgreSQL, and a pre-configured [Dex](https://dexidp.io/) OIDC provider, and sets the environment variables described above (`MANGAWEB_AUTH_DB`, `BETTER_AUTH_*`, `OIDC_*`), so the frontend can run with no `.env` file. The Dex test accounts are `admin@example.com` and `user@example.com`, both with the password `password`.
+Please use the [dev container](../.devcontainer/README.md) as the development environment (see the [top-level README](../README.md#development) for the steps). It provides Bun, `protoc`, PostgreSQL, and a pre-configured [Dex](https://dexidp.io/) OIDC provider, and sets the environment variables described above (`MANGAWEB_DB`, `BETTER_AUTH_*`, `OIDC_*`), so the frontend can run with no `.env` file. The Dex test accounts are `admin@example.com` and `user@example.com`, both with the password `password`.
 
 The application is served at `http://localhost:5173`. It needs the backend running (`go run . -environment dev` in `backend/`).
 
