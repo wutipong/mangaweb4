@@ -67,7 +67,7 @@ func (c *ZipContainer) OpenItem(ctx context.Context, index int) (reader io.ReadC
 
 	name = filepath.Base(zf.Name)
 	if !utf8.ValidString(name) {
-		name = fmt.Sprintf("%4d.%s", index, filepath.Ext(zf.Name))
+		name = fmt.Sprintf("%04d%s", index, filepath.Ext(zf.Name))
 	}
 
 	log.Debug().Str("name", name).Msg("item name")

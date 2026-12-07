@@ -153,8 +153,11 @@ func TestMangaServerSetProgress(t *testing.T) {
 		return client.Progress.Query().Where(progress.ItemID(m.ID)).OnlyX(ctx)
 	}
 
-	set(3)
-	p := set(7)
+	p := set(3)
+	assert.Equal(t, 3, p.Page)
+	assert.Equal(t, 3, p.Max, "the first record starts with the page as the furthest page")
+
+	p = set(7)
 	assert.Equal(t, 7, p.Page)
 	assert.Equal(t, 7, p.Max)
 
@@ -212,6 +215,91 @@ func TestMangaServerDetail(t *testing.T) {
 		_, err := s.Detail(ctx, &grpc.MangaDetailRequest{User: testUser, Id: 9999})
 		assert.Error(t, err)
 	})
+}
+
+func TestHistoryServerListIgnoresOtherUsers(t *testing.T) {
+	ctx := context.Background()
+	client := testdb.UseGlobalDatabase(t)
+	s := &HistoryServer{}
+
+	items := seedManga(t, client, 3)
+	reader := client.User.Create().SetEmail(testUser).SaveX(ctx)
+	other := client.User.Create().SetEmail("other@example.com").SaveX(ctx)
+
+	client.History.Create().SetUser(reader).SetItem(items[0]).SaveX(ctx)
+	for _, m := range items {
+		client.History.Create().SetUser(other).SetItem(m).SaveX(ctx)
+	}
+
+	resp, err := s.List(ctx, &grpc.HistoryListRequest{User: testUser, ItemPerPage: 1})
+	require.NoError(t, err)
+	assert.Len(t, resp.Items, 1)
+	assert.Equal(t, int32(1), resp.TotalPage, "only the history of the requesting user is counted")
+}
+
+func TestListWithoutItemPerPage(t *testing.T) {
+	ctx := context.Background()
+	client := testdb.UseGlobalDatabase(t)
+
+	items := seedManga(t, client, 3)
+	u := client.User.Create().SetEmail(testUser).SaveX(ctx)
+	for _, m := range items {
+		client.History.Create().SetUser(u).SetItem(m).SaveX(ctx)
+	}
+
+	t.Run("manga", func(t *testing.T) {
+		resp, err := (&MangaServer{}).List(ctx, &grpc.MangaListRequest{User: testUser})
+		require.NoError(t, err)
+		assert.Len(t, resp.Items, 3)
+		assert.Equal(t, int32(1), resp.TotalPage)
+	})
+
+	t.Run("history", func(t *testing.T) {
+		resp, err := (&HistoryServer{}).List(ctx, &grpc.HistoryListRequest{User: testUser})
+		require.NoError(t, err)
+		assert.Len(t, resp.Items, 3)
+		assert.Equal(t, int32(1), resp.TotalPage)
+	})
+
+	t.Run("tag", func(t *testing.T) {
+		client.Tag.Create().SetName("tag").SaveX(ctx)
+
+		resp, err := (&TagServer{}).List(ctx, &grpc.TagListRequest{User: testUser})
+		require.NoError(t, err)
+		assert.Len(t, resp.Items, 1)
+		assert.Equal(t, int32(1), resp.TotalPage)
+	})
+}
+
+func TestTagServerListTotalPage(t *testing.T) {
+	ctx := context.Background()
+	client := testdb.UseGlobalDatabase(t)
+	s := &TagServer{}
+
+	for _, n := range []string{"a", "b", "c", "d"} {
+		client.Tag.Create().SetName(n).SaveX(ctx)
+	}
+
+	cases := []struct {
+		perPage  int32
+		expected int32
+	}{
+		{2, 2},
+		{3, 2},
+		{4, 1},
+		{10, 1},
+	}
+
+	for _, c := range cases {
+		resp, err := s.List(ctx, &grpc.TagListRequest{User: testUser, ItemPerPage: c.perPage})
+		require.NoError(t, err)
+		assert.Equal(t, c.expected, resp.TotalPage, "itemPerPage=%d", c.perPage)
+	}
+
+	resp, err := s.List(ctx, &grpc.TagListRequest{User: testUser, ItemPerPage: 2, Search: "zzz"})
+	require.NoError(t, err)
+	assert.Equal(t, int32(0), resp.TotalPage)
+	assert.Empty(t, resp.Items)
 }
 
 func TestHistoryServerList(t *testing.T) {

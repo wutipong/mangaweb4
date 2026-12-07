@@ -11,6 +11,7 @@ import (
 
 	"github.com/mangaweb4/mangaweb4-backend/container"
 	"github.com/mangaweb4/mangaweb4-backend/database"
+	"github.com/mangaweb4/mangaweb4-backend/ent"
 	ent_meta "github.com/mangaweb4/mangaweb4-backend/ent/meta"
 	"github.com/mangaweb4/mangaweb4-backend/ent/progress"
 	ent_tag "github.com/mangaweb4/mangaweb4-backend/ent/tag"
@@ -116,10 +117,7 @@ func (s *MangaServer) List(ctx context.Context, req *grpc.MangaListRequest) (
 		return
 	}
 
-	pageCount := int32(count) / req.ItemPerPage
-	if int32(count)%req.ItemPerPage > 0 {
-		pageCount++
-	}
+	pageCount := totalPages(count, req.ItemPerPage)
 
 	if req.Page > pageCount || req.Page < 0 {
 		req.Page = 0
@@ -279,31 +277,7 @@ func (s *MangaServer) SetProgress(
 
 	u, err := user.GetUser(ctx, client, req.User)
 	if err == nil {
-		s.progressMutex.Lock()
-		defer s.progressMutex.Unlock()
-
-		progressRec, _ := client.Progress.Query().
-			Where(progress.UserID(u.ID), progress.ItemID(m.ID)).
-			Only(ctx)
-
-		if progressRec == nil {
-			_, err = client.Progress.Create().
-				SetPage(int(req.Page)).
-				SetMax(int(0)).
-				SetItem(m).
-				SetUser(u).
-				Save(ctx)
-		} else {
-			max := max(progressRec.Max, int(req.Page))
-			_, err = progressRec.Update().
-				SetPage(int(req.Page)).
-				SetMax(max).
-				SetItem(m).
-				SetUser(u).
-				Save(ctx)
-		}
-
-		if err != nil {
+		if err = s.recordProgress(ctx, client, u, m, int(req.Page)); err != nil {
 			return
 		}
 	}
@@ -316,6 +290,34 @@ func (s *MangaServer) SetProgress(
 	}
 
 	return
+}
+
+// recordProgress stores the current page of the user and keeps track of the furthest page reached.
+func (s *MangaServer) recordProgress(ctx context.Context, client *ent.Client, u *ent.User, m *ent.Meta, page int) error {
+	s.progressMutex.Lock()
+	defer s.progressMutex.Unlock()
+
+	progressRec, _ := client.Progress.Query().
+		Where(progress.UserID(u.ID), progress.ItemID(m.ID)).
+		Only(ctx)
+
+	if progressRec == nil {
+		_, err := client.Progress.Create().
+			SetPage(page).
+			SetMax(page).
+			SetItem(m).
+			SetUser(u).
+			Save(ctx)
+
+		return err
+	}
+
+	_, err := progressRec.Update().
+		SetPage(page).
+		SetMax(max(progressRec.Max, page)).
+		Save(ctx)
+
+	return err
 }
 
 func (s *MangaServer) UpdateCover(
@@ -399,31 +401,7 @@ func (s *MangaServer) PageImageStream(req *grpc.MangaPageImageRequest,
 
 	u, err := user.GetUser(ctx, client, req.User)
 	if err == nil {
-		s.progressMutex.Lock()
-		defer s.progressMutex.Unlock()
-
-		progressRec, _ := client.Progress.Query().
-			Where(progress.UserID(u.ID), progress.ItemID(m.ID)).
-			Only(ctx)
-
-		if progressRec == nil {
-			_, err = client.Progress.Create().
-				SetPage(int(req.Index)).
-				SetMax(int(0)).
-				SetItem(m).
-				SetUser(u).
-				Save(ctx)
-		} else {
-			max := max(progressRec.Max, int(req.Index))
-			_, err = progressRec.Update().
-				SetPage(int(req.Index)).
-				SetMax(max).
-				SetItem(m).
-				SetUser(u).
-				Save(ctx)
-		}
-
-		if err != nil {
+		if err = s.recordProgress(ctx, client, u, m, int(req.Index)); err != nil {
 			return err
 		}
 	}

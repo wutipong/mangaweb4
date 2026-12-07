@@ -63,7 +63,7 @@ func (s *TagServer) List(
 	}
 
 	resp = &grpc.TagListResponse{
-		TotalPage: (int32(total) / req.ItemPerPage) + 1,
+		TotalPage: totalPages(total, req.ItemPerPage),
 	}
 
 	resp.Items = make([]*grpc.TagListResponseItem, len(allTags))
