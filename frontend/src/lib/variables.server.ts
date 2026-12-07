@@ -28,7 +28,6 @@ let variables: {
 	defaultTagSortField: SortField;
 	defaultTagSortOrder: SortOrder;
 
-	oidcEnable: boolean;
 	oidc: {
 		client: string;
 		secret: string;
@@ -70,7 +69,6 @@ export default function getVariables() {
 		defaultTagSortField,
 		defaultTagSortOrder,
 
-		oidcEnable: OIDC_ENABLE ? OIDC_ENABLE == 'true' : false,
 		oidc: {
 			client: OIDC_CLIENT ?? '',
 			secret: OIDC_SECRET ?? '',
