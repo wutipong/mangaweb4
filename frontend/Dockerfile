@@ -8,7 +8,7 @@ COPY package.json bun.lock ./
 COPY patches ./patches
 
 # Install dependencies
-RUN bun install --frozen-lockfile --copy
+RUN bun install --frozen-lockfile
 
 # Copy source code
 COPY . .
