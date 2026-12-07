@@ -18,7 +18,7 @@ export const variables = defineEnvVars({
 	DEFAULT_TAG_SORT_ORDER: {
 		schema: (input) => $enum(SortOrder).getValueOrDefault(input)
 	},
-	HOMEPAGE: { schema: (input) => input ?? 'BROWSE' },
+	HOMEPAGE: { schema: (input) => (input as 'BROWSE' | 'TAG_LIST') ?? 'BROWSE' },
 	MANGAWEB_DB: {
 		schema: (input) => input ?? 'postgres://postgres:password@db:5432/postgres?sslmode=disable'
 	},

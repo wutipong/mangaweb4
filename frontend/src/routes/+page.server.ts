@@ -9,9 +9,6 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 	}
 
 	switch (HOMEPAGE) {
-		default:
-			redirect(307, browseURL(url.origin));
-
 		case 'TAG_LIST':
 			redirect(307, tagURL(url.origin));
 
