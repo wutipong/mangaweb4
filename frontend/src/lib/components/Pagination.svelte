@@ -23,7 +23,7 @@
 	let customInput: PaginationDialog;
 
 	function createLink(i: number): URL {
-		let url = new URL(page.url);
+		let url = new URL(page.url.href);
 		url.searchParams.set('page', i.toString());
 
 		return url;

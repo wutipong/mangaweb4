@@ -31,7 +31,7 @@
 	let { data } = $props();
 
 	let index = $state(0);
-	const image = $derived(createImageUrl(data.request.id, index, page.url).toString());
+	const image = $derived(createImageUrl(data.request.id, index, page.url.href).toString());
 	let pageCount = $derived(data.response.pageCount);
 
 	let crop = $state({ x: 0, y: 0 });

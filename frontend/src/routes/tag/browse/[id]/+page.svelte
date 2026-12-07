@@ -91,7 +91,7 @@
 	}
 
 	function createThumbnailUrl(id: number): URL {
-		const u = new URL('/api/manga/thumbnail', page.url);
+		const u = new URL('/api/manga/thumbnail', page.url.href);
 		u.searchParams.set('id', id.toString());
 
 		return u;
