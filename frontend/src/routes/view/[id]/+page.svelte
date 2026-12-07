@@ -10,7 +10,7 @@
 	import type { ViewOptions } from '#lib/view_options.server.ts';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { browseTagURL } from '#lib/routes.ts';
-	import { goto, invalidateAll } from '$app/navigation';
+	import { goto, refreshAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import path from 'path-browserify';
@@ -117,7 +117,7 @@
 
 		if (json.isSuccess) {
 			toast.add('The item metadata has been updated.', 'success');
-			invalidateAll();
+			refreshAll();
 		} else {
 			toast.add('The item metadata updates fails.', 'error');
 		}

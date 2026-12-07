@@ -1,28 +1,34 @@
 import { $enum } from 'ts-enum-util';
 import { Filter, SortField, SortOrder } from './grpc/types';
 
-export function aboutURL(base: URL | string): URL {
-	return new URL('/about', base);
+type URLBase = string | Pick<URL, 'href'>;
+
+function createRouteURL(path: string, base: URLBase): URL {
+	return new URL(path, typeof base === 'string' ? base : base.href);
 }
 
-export function historyURL(base: URL | string): URL {
-	return new URL('/history', base);
+export function aboutURL(base: URLBase): URL {
+	return createRouteURL('/about', base);
 }
 
-export function viewURL(base: URL | string, id: number): URL {
-	return new URL(`/view/${id}`, base);
+export function historyURL(base: URLBase): URL {
+	return createRouteURL('/history', base);
 }
 
-export function userURL(base: URL | string): URL {
-	return new URL('/user', base);
+export function viewURL(base: URLBase, id: number): URL {
+	return createRouteURL(`/view/${id}`, base);
 }
 
-export function adminURL(base: URL | string): URL {
-	return new URL('/admin', base);
+export function userURL(base: URLBase): URL {
+	return createRouteURL('/user', base);
+}
+
+export function adminURL(base: URLBase): URL {
+	return createRouteURL('/admin', base);
 }
 
 export function tagURL(
-	base: URL | string,
+	base: URLBase,
 	options?: {
 		user?: string;
 		tag?: string;
@@ -34,7 +40,7 @@ export function tagURL(
 		order?: SortOrder;
 	}
 ): URL {
-	const output = new URL('/tag', base);
+	const output = createRouteURL('/tag', base);
 	if (options != null) {
 		const { page, filter, search, order, sort } = options;
 
@@ -62,7 +68,7 @@ export function tagURL(
 }
 
 export function browseURL(
-	base: URL | string,
+	base: URLBase,
 	options?: {
 		user?: string;
 		filter?: Filter;
@@ -74,7 +80,7 @@ export function browseURL(
 		tag?: string;
 	}
 ): URL {
-	const output = new URL('/browse', base);
+	const output = createRouteURL('/browse', base);
 
 	if (options != null) {
 		const { filter, item_per_page, order, page, search, sort, tag } = options;
@@ -109,7 +115,7 @@ export function browseURL(
 }
 
 export function browseTagURL(
-	base: URL | string,
+	base: URLBase,
 	id: number,
 	options?: {
 		user?: string;
@@ -121,7 +127,7 @@ export function browseTagURL(
 		sort?: SortField;
 	}
 ): URL {
-	const output = new URL(`/tag/browse/${id}`, base);
+	const output = createRouteURL(`/tag/browse/${id}`, base);
 
 	if (options != null) {
 		const { filter, item_per_page, order, page, search, sort } = options;

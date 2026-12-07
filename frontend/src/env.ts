@@ -1,6 +1,5 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
-// @migration-task Review dynamic environment variables. They accept missing values (`undefined`), add stricter validation where a value is required.
 export const variables = defineEnvVars({
 	OIDC_PROVIDER_ID: { schema: (input) => input },
 	BETTER_AUTH_SECRET: { schema: (input) => input },
@@ -15,7 +14,14 @@ export const variables = defineEnvVars({
 	DEFAULT_TAG_SORT_ORDER: { schema: (input) => input },
 	BACKEND_URL: { schema: (input) => input },
 	HOMEPAGE: { schema: (input) => input },
-	OIDC_ENABLE: { schema: (input) => input },
+	OIDC_ENABLE: {
+		schema: (input) => {
+			if (input !== undefined && input !== 'true' && input !== 'false') {
+				throw new Error('OIDC_ENABLE must be "true" or "false"');
+			}
+			return input;
+		}
+	},
 	OIDC_AUTHORIZE: { schema: (input) => input },
 	OIDC_TOKEN: { schema: (input) => input },
 	OIDC_ISSUER: { schema: (input) => input },
