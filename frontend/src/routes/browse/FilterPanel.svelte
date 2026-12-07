@@ -86,30 +86,24 @@
 	}
 </script>
 
-<fieldset class="fieldset w-full">
-	<legend class="fieldset-legend">Search</legend>
-	<div class="join flex gap-0">
-		<input class="input join-item flex-1" placeholder="title, author" bind:value={search} />
-		<button
-			class="btn join-item flex-none"
-			onclick={() => {
-				search = '';
-				goto(browseURL(page.url.origin));
-			}}
-		>
-			<Icon path={mdiCloseCircle} />
-		</button>
-		<button
-			class="btn join-item flex-none"
-			onclick={() => goto(browseURL(page.url.origin, { search: search }))}
-		>
-			<Icon path={mdiMagnify} />
-		</button>
-	</div>
-</fieldset>
+<label class="input gap-0">
+	<span class="label">Search</span>
+	<input class="input" placeholder="title, author" bind:value={search} />
+	<button
+		onclick={() => {
+			search = '';
+			goto(browseURL(page.url.origin));
+		}}
+	>
+		<Icon path={mdiCloseCircle} size="1.5em" />
+	</button>
+	<button onclick={() => goto(browseURL(page.url.origin, { search: search }))}>
+		<Icon path={mdiMagnify} size="1.5em" />
+	</button>
+</label>
 
-<fieldset class="fieldset w-full">
-	<legend class="fieldset-legend">Sort By</legend>
+<label class="select">
+	<span class="label">Sort By</span>
 	<select
 		class="select"
 		onchange={(e: Event) => {
@@ -127,10 +121,10 @@
 		</option>
 		<option value={SortField.PAGECOUNT} selected={sort == SortField.PAGECOUNT}> Page Count </option>
 	</select>
-</fieldset>
+</label>
 
-<fieldset class="fieldset w-full">
-	<legend class="fieldset-legend">Order</legend>
+<label class="select">
+	<span class="label">Order</span>
 	<select
 		class="select"
 		onchange={(e: Event) => {
@@ -147,9 +141,10 @@
 			Descending
 		</option>
 	</select>
-</fieldset>
-<fieldset class="fieldset w-full">
-	<legend class="fieldset-legend">Filter</legend>
+</label>
+
+<label class="select">
+	<span class="label">Filter</span>
 	<select
 		class="select"
 		onchange={(e: Event) => {
@@ -169,4 +164,4 @@
 			Items with favorite tags
 		</option>
 	</select>
-</fieldset>
+</label>
