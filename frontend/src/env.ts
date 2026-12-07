@@ -16,11 +16,7 @@ export const variables = defineEnvVars({
 		schema: (input) => $enum(SortField).getValueOrDefault(input, SortField.LAST_UPDATE)
 	},
 	DEFAULT_TAG_SORT_ORDER: {
-		schema: (input) =>
-			$enum(SortOrder).getValueOrDefault(
-				input,
-				DEFAULT_TAG_SORT_FIELD == SortField.NAME ? SortOrder.ASCENDING : SortOrder.DESCENDING
-			)
+		schema: (input) => $enum(SortOrder).getValueOrDefault(input)
 	},
 	HOMEPAGE: { schema: (input) => input ?? 'BROWSE' },
 	MANGAWEB_DB: {
