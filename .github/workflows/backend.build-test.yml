@@ -12,23 +12,28 @@ on:
 
 jobs:
   build-test:
-    runs-on: ubuntu-latest
-   
+    name: backend build-test
+    runs-on: ubuntu-26.04
+
     steps:
-    - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
-    - name: Set up Go
-      uses: actions/setup-go@v7
-      with:
-        go-version: '^1.27'
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "^1.27"
 
-    - name: install vips
-      run: apt install libvips-dev
+      - name: Install and cache libvips-dev
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.0
+        with:
+          packages: libvips-dev pkg-config
+          install_options: --no-install-recommends
+          version: 1.0
 
-    - name: Build
-      run: go build -v ./...
-      working-directory: ./backend
+      - name: Build
+        run: go build -v ./...
+        working-directory: ./backend
 
-    - name: Test
-      run: go test -v ./...
-      working-directory: ./backend
+      - name: Test
+        run: go test -v ./...
+        working-directory: ./backend

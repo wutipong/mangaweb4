@@ -16,14 +16,21 @@ permissions:
 
 jobs:
   golangci:
-    name: lint
-    runs-on: ubuntu-latest
+    name: backend golangci-lint
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version: "^1.27"
+
+      - name: Install and cache libvips-dev
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.0
+        with:
+          packages: libvips-dev pkg-config
+          install_options: --no-install-recommends
+          version: 1.0
 
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
