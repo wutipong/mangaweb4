@@ -25,3 +25,51 @@ jobs:
 
       - run: bun run build
         working-directory: ./frontend
+
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: manga
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d manga"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      MANGAWEB_DB: postgres://postgres:password@localhost:5432/manga?sslmode=disable
+      BETTER_AUTH_SECRET: playwright-test-secret-not-for-production
+      BETTER_AUTH_URL: http://localhost:4173
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install
+        working-directory: ./frontend
+
+      - name: Install Playwright browsers
+        run: bun x playwright install --with-deps chromium
+        working-directory: ./frontend
+
+      - name: Playwright tests
+        run: bun run test
+        working-directory: ./frontend
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-test-results
+          path: frontend/test-results
+          if-no-files-found: ignore
