@@ -23,10 +23,12 @@ Browser ──HTTP──▶ frontend (SvelteKit, :3000 / :5173 in dev) ──gRP
 
 ## Docker images
 
-Images are built by the GitHub Actions workflows in [`.github/workflows`](.github/workflows) and published to Docker Hub.
+Images are built by the GitHub Actions workflows in [`.github/workflows`](.github/workflows) and published to Docker Hub and GitHub Container Registry (GHCR).
 
-- `wutipong/mangaweb4-backend`
-- `wutipong/mangaweb4-frontend`
+| Service | Docker Hub | GHCR |
+| --- | --- | --- |
+| Backend | `wutipong/mangaweb4-backend` | `ghcr.io/wutipong/mangaweb4-backend` |
+| Frontend | `wutipong/mangaweb4-frontend` | `ghcr.io/wutipong/mangaweb4-frontend` |
 
 The backend listens on port `8972`, and the frontend on port `3000`.
 
