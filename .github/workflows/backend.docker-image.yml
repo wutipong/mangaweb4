@@ -1,5 +1,5 @@
 # This is a basic workflow to help you get started with Actions
-name: Backend Docker image
+name: backend docker image build
 on:
   release:
     types: [published]
@@ -14,7 +14,11 @@ on:
 
 jobs:
   push_to_registry:
+<<<<<<< HEAD
     name: Push Docker image to Docker Hub and GHCR
+=======
+    name: push image to Docker Hub
+>>>>>>> c46152c0c8be490e4a637b8974b59cfbf977e998
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,7 +26,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      
+
       - name: Login to DockerHub
         uses: docker/login-action@v4
         with:

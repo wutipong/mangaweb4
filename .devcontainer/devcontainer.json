@@ -109,5 +109,6 @@
     }
   },
   "remoteUser": "vscode",
+  "postCreateCommand": "cd frontend && bun install && bun x playwright install --with-deps chromium",
   "postStartCommand": "caddy start --config .devcontainer/Caddyfile"
 }

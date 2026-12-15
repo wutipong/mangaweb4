@@ -1,4 +1,4 @@
-name: golangci-lint
+name: backend golangci-lint
 on:
   push:
     branches:

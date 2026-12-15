@@ -62,6 +62,9 @@ bun install
 bun run dev
 ```
 
+The frontend dependencies and the Playwright Chromium browser are installed automatically when the
+container is created. Run the end-to-end tests with `bun run test` from the `frontend` directory.
+
 Open `http://localhost:5173` and sign in with a Dex test account: `admin@example.com` or
 `user@example.com` (password `password` for both).
 
