@@ -1,6 +1,8 @@
 # Build stage
 FROM oven/bun:alpine AS builder
 
+COPY --from=node:24-alpine /usr/local/bin/node /usr/local/bin/node
+
 WORKDIR /app
 
 # Copy package files
