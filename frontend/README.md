@@ -73,6 +73,12 @@ After that, use the command `bun run dev -- --open` to start the server in devel
 
 For more information, please consult [SvelteKit](https://svelte.dev/docs/kit/introduction) documentation.
 
+### Navbar layout tests
+
+Run `bunx playwright install --with-deps webkit` once, then
+`bun run test tests/navbar.test.ts` to check logo sizing and title spacing in
+WebKit at iPhone, iPad (portrait and landscape), and desktop sizes.
+
 ### Setup gRPC code generation.
 
 **MangaWeb 4** uses gRPC to communicate between the frontend service and backend service. The schema files (`*.proto`) are kept in the top-level [`grpc/`](../grpc) directory and shared with the backend.
