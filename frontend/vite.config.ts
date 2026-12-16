@@ -42,6 +42,7 @@ export default defineConfig(({ mode }) => {
 						background_color: '#000000'
 					},
 					generateSW: {
+						globStrict: false,
 						globPatterns: ['client/**/*.{js,css,ico,png,svg,webp,woff,woff2}'],
 						globIgnores: [
 							'client/favicon.svg',
